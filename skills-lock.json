@@ -1,0 +1,110 @@
+{
+  "version": 2,
+  "skills": {
+    "data-manager-api-audience-ingestion": {
+      "source": "google/skills",
+      "commit": "3d16e1103c8665a7cea4604bdf67180673a6f9d2",
+      "sourceType": "github",
+      "skillPath": "skills/ads/data-manager-api-audience-ingestion/SKILL.md",
+      "computedHash": "bcf46d5eb55e0b0b8056a99e46f0209a97eae09fb684f681f3957d74050c25b4"
+    },
+    "data-manager-api-event-ingestion": {
+      "source": "google/skills",
+      "commit": "3d16e1103c8665a7cea4604bdf67180673a6f9d2",
+      "sourceType": "github",
+      "skillPath": "skills/ads/data-manager-api-event-ingestion/SKILL.md",
+      "computedHash": "eaaddcb95be4d0e0beb08c1bbc51c1230420b05bb98bec48aac2583a948372db"
+    },
+    "data-manager-api-setup": {
+      "source": "google/skills",
+      "commit": "3d16e1103c8665a7cea4604bdf67180673a6f9d2",
+      "sourceType": "github",
+      "skillPath": "skills/ads/data-manager-api-setup/SKILL.md",
+      "computedHash": "1234d4e5d59ca1ad954ea1c988eaa5a40eea50f1ef7faa4c699882a309d6221a"
+    },
+    "data-manager-api-troubleshooting": {
+      "source": "google/skills",
+      "commit": "3d16e1103c8665a7cea4604bdf67180673a6f9d2",
+      "sourceType": "github",
+      "skillPath": "skills/ads/data-manager-api-troubleshooting/SKILL.md",
+      "computedHash": "f3eb339fd2302b3a7d228b4e6c26d30de7b66dc0b4c8e8c6f819ff6b27060452"
+    },
+    "google-ads-api-account-diagnostics": {
+      "source": "google/skills",
+      "commit": "3d16e1103c8665a7cea4604bdf67180673a6f9d2",
+      "sourceType": "github",
+      "skillPath": "skills/ads/google-ads-api-account-diagnostics/SKILL.md",
+      "computedHash": "9ff6faeeb1e19c675b83f83c1cb723ba3025c71f04215931c9e42753d8565c5c"
+    },
+    "google-ads-api-mcp-setup": {
+      "source": "google/skills",
+      "commit": "3d16e1103c8665a7cea4604bdf67180673a6f9d2",
+      "sourceType": "github",
+      "skillPath": "skills/ads/google-ads-api-mcp-setup/SKILL.md",
+      "computedHash": "83a8d438cc80f676bd8aefbc5d5c40881fdcfe8a64b62381f1861e9e55b64e8f"
+    },
+    "google-ads-api-quickstart": {
+      "source": "google/skills",
+      "commit": "3d16e1103c8665a7cea4604bdf67180673a6f9d2",
+      "sourceType": "github",
+      "skillPath": "skills/ads/google-ads-api-quickstart/SKILL.md",
+      "computedHash": "3eecb2a31397567464684439c7760dddc44b4886d214d8e8b65d19a36ac7f9a2"
+    },
+    "google-mobile-ads-android-migrate-to-next-gen": {
+      "source": "google/skills",
+      "commit": "3d16e1103c8665a7cea4604bdf67180673a6f9d2",
+      "sourceType": "github",
+      "skillPath": "skills/ads/google-mobile-ads-android-migrate-to-next-gen/SKILL.md",
+      "computedHash": "f98211e7d3806e31e003df2ab5f927c662620165d88a3379df4e0750a94740ea"
+    },
+    "google-mobile-ads-banner": {
+      "source": "google/skills",
+      "commit": "3d16e1103c8665a7cea4604bdf67180673a6f9d2",
+      "sourceType": "github",
+      "skillPath": "skills/ads/google-mobile-ads-banner/SKILL.md",
+      "computedHash": "0a62e4ed4fdd2f6a0500db9a8de13ab294690385756cd04147dc93af31d05d90"
+    },
+    "google-mobile-ads-get-started": {
+      "source": "google/skills",
+      "commit": "3d16e1103c8665a7cea4604bdf67180673a6f9d2",
+      "sourceType": "github",
+      "skillPath": "skills/ads/google-mobile-ads-get-started/SKILL.md",
+      "computedHash": "f0482d4a9b4f22d5e78174573b05e5fcfa341ec7a25053e78ad9631d900e74ba"
+    },
+    "google-mobile-ads-interstitial": {
+      "source": "google/skills",
+      "commit": "3d16e1103c8665a7cea4604bdf67180673a6f9d2",
+      "sourceType": "github",
+      "skillPath": "skills/ads/google-mobile-ads-interstitial/SKILL.md",
+      "computedHash": "323ab671ce213b69f307ff63dd473e650458086df9d62c46b874c74106983e62"
+    },
+    "google-mobile-ads-rewarded": {
+      "source": "google/skills",
+      "commit": "3d16e1103c8665a7cea4604bdf67180673a6f9d2",
+      "sourceType": "github",
+      "skillPath": "skills/ads/google-mobile-ads-rewarded/SKILL.md",
+      "computedHash": "cace5343549e2399b0fb4124149eadb88c6cf6aa043c10c0ee5162a3593a83e2"
+    },
+    "google-mobile-ads-validate": {
+      "source": "google/skills",
+      "commit": "3d16e1103c8665a7cea4604bdf67180673a6f9d2",
+      "sourceType": "github",
+      "skillPath": "skills/ads/google-mobile-ads-validate/SKILL.md",
+      "computedHash": "792ebe5e4bb275198f0c034c71897553792fd087f1b56573fad35aee1c1961ce"
+    },
+    "ima-dai-sdk": {
+      "source": "google/skills",
+      "commit": "3d16e1103c8665a7cea4604bdf67180673a6f9d2",
+      "sourceType": "github",
+      "skillPath": "skills/ads/ima-dai-sdk/SKILL.md",
+      "computedHash": "17153885965060804503e77c433f90b6b75e05547ef2bcb8f3f8f07935d2cc74"
+    },
+    "ima-sdk-client-side": {
+      "source": "google/skills",
+      "commit": "3d16e1103c8665a7cea4604bdf67180673a6f9d2",
+      "sourceType": "github",
+      "skillPath": "skills/ads/ima-sdk-client-side/SKILL.md",
+      "computedHash": "016b6f8f012c47502170b2dc672fdf162cbdf7c71edc4d694d029900155363d9"
+    }
+  }
+}

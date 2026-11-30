@@ -12,6 +12,20 @@
   try { choice = localStorage.getItem(storageKey); } catch (_) { /* Site remains usable without storage. */ }
   const enabled = () => production && choice === 'granted';
   function gtag() { window.dataLayer.push(arguments); }
+  const attributionParams = ['gclid', 'gbraid', 'wbraid', 'gad_source', 'gad_campaignid',
+    'utm_source', 'utm_medium', 'utm_campaign', 'utm_id', 'utm_term', 'utm_content'];
+  function attributionLocation() {
+    const kept = new URLSearchParams();
+    try {
+      const current = new URLSearchParams(location.search);
+      attributionParams.forEach(function (name) {
+        const value = current.get(name);
+        if (value) kept.set(name, value.slice(0, 200));
+      });
+    } catch (_) { /* Fall back to the bare page address. */ }
+    const query = kept.toString();
+    return location.origin + location.pathname + (query ? '?' + query : '');
+  }
   function start() {
     if (!enabled() || started) return;
     started = true;
@@ -22,13 +36,15 @@
       ad_user_data: 'denied', ad_personalization: 'denied'
     });
     gtag('js', new Date());
-    // Do not attach query strings, neighbourhoods, message contents or form values.
+    // Do not attach neighbourhoods, message contents or form values. Only campaign
+    // attribution parameters (Google Ads click ids and UTM tags) are kept, so GA4 can
+    // credit paid and Business Profile visits to the right source.
     let referrer = '';
     try { const u = new URL(document.referrer); referrer = u.origin + u.pathname; } catch (_) {}
     gtag('config', measurementId, {
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
-      page_location: location.origin + location.pathname,
+      page_location: attributionLocation(),
       page_referrer: referrer
     });
     const tag = document.createElement('script');

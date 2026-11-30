@@ -5,3 +5,30 @@ https://:project.pages.dev/*
 
 https://:version.:project.pages.dev/*
   X-Robots-Tag: noindex, nofollow
+
+# Tüm yanıtlar için güvenlik başlıkları.
+# HSTS includeSubDomains olmadan verildi: alt alan adlarında HTTPS doğrulanmadan genişletilmemeli.
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+
+# Yazı tipi dosyaları içerik değiştiğinde yeni adla yayımlanır; uzun süre önbelleğe alınabilir.
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Görseller sürüm numarası taşımadığı için 30 gün; güncellenen görsel en geç 30 günde yenilenir.
+/img/*
+  Cache-Control: public, max-age=2592000
+
+# İç çalışma notları ziyaretçiye açık dosyalar olarak kalır ama arama sonuçlarına girmez.
+/audits/*
+  X-Robots-Tag: noindex
+/CLOUDFLARE-KURULUM.md
+  X-Robots-Tag: noindex
+/.claude/*
+  X-Robots-Tag: noindex
+/skills-lock.json
+  X-Robots-Tag: noindex

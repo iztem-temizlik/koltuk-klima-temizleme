@@ -2,10 +2,8 @@
 /izmir-koltuk-yikama /koltuk-yikama/ 301
 /izmir-klima-temizleme/ /klima-temizligi/ 301
 /izmir-klima-temizleme /klima-temizligi/ 301
-/petek-temizligi/ /klima-temizligi/ 301
-/petek-temizligi /klima-temizligi/ 301
-/petek-temizleme/ /klima-temizligi/ 301
-/petek-temizleme /klima-temizligi/ 301
+/petek-temizleme/ /petek-temizligi/ 301
+/petek-temizleme /petek-temizligi/ 301
 /tente-temizligi/ /koltuk-yikama/ 301
 /tente-temizligi /koltuk-yikama/ 301
 /tabela-temizligi/ /koltuk-yikama/ 301

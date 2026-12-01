@@ -9,7 +9,7 @@
 
 ## Doğrulanabilir işletme bilgileri
 - İşletme adı: İZTEM Koltuk Yıkama ve Klima Temizleme (kısa adı: İZTEM). Google İşletme Profili adı da budur.
-- Hizmet: koltuk takımı, L koltuk, kanepe, çekyat, berjer, deri ve suni deri koltuk, kumaş sandalye, yatak yüzeyi temizliği, evde yerinde halı ve yolluk yıkama (halı evden alınmaz), araç koltuğu temizliği (kumaş, deri, suni deri, alcantara), klima iç ünite/filtre temizliği (talep halinde dış ünite temizliği; gaz dolumu, montaj ve arıza onarımı yok).
+- Hizmet: koltuk takımı, L koltuk, kanepe, çekyat, berjer, deri ve suni deri koltuk, kumaş sandalye, yatak yüzeyi temizliği, evde yerinde halı ve yolluk yıkama (halı evden alınmaz), araç koltuğu temizliği (kumaş, deri, suni deri, alcantara), klima iç ünite/filtre temizliği (talep halinde dış ünite temizliği; klima montajı, gaz dolumu ve arıza onarımı yok).
 - Hizmet alanı: İzmir Çiğli, Menemen ve Karşıyaka. İlçe içindeki uygunluk randevu planına göre teyit edilir.
 - Hizmet türü: müşterinin adresinde yerinde temizlik. Müşteri kabul eden sabit mağaza bulunmaz.
 - Telefon: +90 543 810 80 96.
@@ -26,6 +26,7 @@
 - [Koltuk yıkama](https://iztem.com.tr/koltuk-yikama/)
 - [Klima temizliği](https://iztem.com.tr/klima-temizligi/) · uygulama videosu: https://www.youtube.com/shorts/Ai5YiqiV86c
 - [Petek temizliği ve kombi bakımı](https://iztem.com.tr/petek-temizligi/): Çiğli, Karşıyaka, Menemen ve İzmir geneli
+- [Montaj hizmetleri](https://iztem.com.tr/montaj-hizmetleri/): TV duvar montajı, avize, korniş, raf ve IKEA/hazır mobilya montajı; fiyat işe göre verilir. Klima ve kombi montajı yapılmaz.
 - [Sandalye yıkama](https://iztem.com.tr/sandalye-yikama/)
 - [Yerinde araç koltuk yıkama](https://iztem.com.tr/yerinde-arac-koltuk-yikama/): aracın bulunduğu yerde (ev önü, otopark, iş yeri); Koch Chemie araç bakım ürünleri ve Kärcher ekstraksiyon makinesi; İzmir geneli ilçeler randevu ile.
 - [Yatak temizliği](https://iztem.com.tr/yatak-temizligi/)

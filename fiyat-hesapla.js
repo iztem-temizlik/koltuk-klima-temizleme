@@ -11,7 +11,7 @@
     ['u', 'U köşe / büyük köşe takımı', 3500],
     ['takim', 'Koltuk takımı (3+3+1, 3+2+1)', 2500],
     ['chtakim', 'Chester koltuk takımı', 3500],
-    ['sandalye', 'Kumaş sandalye', 150],
+    ['sandalye', 'Kumaş sandalye (koltukla birlikte)', 150],
     ['tekyatak', 'Tek kişilik yatak', 1000],
     ['ciftyatak', 'Çift kişilik yatak', 1400]
   ];
@@ -21,6 +21,7 @@
     ['kumas', 'Kadife, keten, tay tüyü veya açık renk kumaş']
   ];
   var TEL = '905438108096';
+  var SANDALYE_MIN = 1500; // sadece sandalye işi: 10 adede kadar 1.500 TL
   function kucuk(t) { return t.toLocaleLowerCase('tr-TR').replace(/^l \//, 'L /').replace(/^u köşe/, 'U köşe'); }
   function tl(n) { return n.toLocaleString('tr-TR') + ' TL'; }
   function css() {
@@ -94,6 +95,7 @@
     EKLER.forEach(function (e) { html += '<label><input type="checkbox" data-e="' + e[0] + '"> ' + e[1] + '</label>'; });
     html += '</div><div class="fh-sum" aria-live="polite">Başlangıç toplamı<b data-t>0 TL</b></div>' +
       '<a class="b b-wa b-lg" data-wa href="https://wa.me/' + TEL + '" rel="noopener noreferrer" target="_blank">WhatsApp’tan Fiyat İste</a>' +
+      '<p class="fh-note" data-sn style="display:none">Sadece sandalye yıkatılan işlerde başlangıç fiyatı 1.500 TL’dir (10 adede kadar). Koltuk veya yatakla birlikte sandalye adet başı 150 TL’den.</p>' +
       '<p class="fh-note">Bu tutar 2026 başlangıç fiyatıdır' + (bolge ? (uzak ? '; ' + bolge + ' için yol ücreti fiyat bildirilirken ayrıca yazılır' + (bolge === 'Bergama' ? '' : ', 4.000 TL ve üzeri işlerde alınmaz') : '; ' + bolge + ' için yol ücreti alınmaz') : '') +
       '. İşaretlediğiniz durumlar, minder sayısı ve kumaş fiyatı artırabilir. Kesin fiyat, göndereceğiniz fotoğraflara göre bildirilir.</p></div>';
     el.innerHTML = html;
@@ -105,7 +107,10 @@
       });
       var ekler = [];
       EKLER.forEach(function (e) { if (el.querySelector('[data-e="' + e[0] + '"]').checked) ekler.push(kucuk(e[1])); });
+      var sadeceSandalye = adet.sandalye > 0 && liste.length === 1;
+      if (sadeceSandalye && top < SANDALYE_MIN) top = SANDALYE_MIN;
       el.querySelector('[data-t]').textContent = top ? tl(top) + '’den' : '0 TL';
+      el.querySelector('[data-sn]').style.display = sadeceSandalye ? '' : 'none';
       var msg = 'Merhaba İZTEM, ' + (bolge ? bolge + ' için ' : '') + 'koltuk yıkama fiyatı almak istiyorum.';
       if (liste.length) msg += ' Yıkanacaklar: ' + liste.join(', ') + '.';
       if (ekler.length) msg += ' Durum: ' + ekler.join(', ') + '.';

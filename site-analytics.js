@@ -193,7 +193,7 @@
   }
   const css = '#iz-cb,#iz-cd{font:14px/1.5 Figtree,"Segoe UI",Arial,sans-serif;color:#121417}' +
     '#iz-cb{position:fixed;z-index:1000;left:16px;bottom:18px;max-width:600px;padding:14px 16px;background:#fff;border:1px solid #d9d3c7;border-radius:14px;box-shadow:0 10px 35px #1214172e}' +
-    '#iz-cb[hidden],#iz-cd[hidden]{display:none}' +
+    '#iz-cb[hidden],#iz-cd[hidden]{display:none}#iz-cb .iz-s{display:none}' +
     '#iz-cb p{margin:0 0 10px;font-size:13.5px;color:#3d444b}#iz-cb a,#iz-cd a{color:#121417;text-decoration:underline}' +
     '.iz-cb-row{display:flex;flex-wrap:wrap;gap:8px}' +
     '#iz-cb button,#iz-cd button{min-height:42px;padding:8px 14px;border-radius:10px;font:700 13.5px Figtree,"Segoe UI",Arial,sans-serif;cursor:pointer;border:1.5px solid #121417;background:#121417;color:#fff}' +
@@ -208,15 +208,15 @@
     '.iz-cat p{margin:6px 0 0;font-size:13px;color:#5a626a}' +
     '.iz-cat input{width:22px;height:22px;flex:none;accent-color:#121417}' +
     '.iz-cd-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.iz-cd-act button{flex:1 1 150px}' +
-    '@media(max-width:700px){#iz-cb{left:8px;right:8px;bottom:calc(74px + env(safe-area-inset-bottom));max-width:none;padding:10px 12px}' +
-    '#iz-cb p{font-size:12.5px;margin-bottom:8px}.iz-cb-row{gap:6px}#iz-cb button{flex:1 1 0;min-height:40px;padding:6px 8px;font-size:12.5px}' +
+    '@media(max-width:700px){#iz-cb{left:8px;right:8px;bottom:calc(74px + env(safe-area-inset-bottom));max-width:none;padding:9px 10px;border-radius:12px}#iz-cb .iz-l{display:none}#iz-cb .iz-s{display:inline}' +
+    '#iz-cb p{font-size:12.5px;line-height:1.4;margin-bottom:7px}.iz-cb-row{gap:6px;flex-wrap:nowrap}#iz-cb button{flex:1 1 0;min-height:38px;padding:5px 6px;font-size:12px;white-space:nowrap}' +
     '.iz-cd-box{padding:18px}}';
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   const banner = document.createElement('section');
   banner.id = 'iz-cb';
   banner.setAttribute('role', 'region');
   banner.setAttribute('aria-label', 'Çerez tercihleri');
-  banner.innerHTML = '<p>Sitenin çalışması için zorunlu olanlar dışında, ziyaret ölçümü (Google Analytics) ve reklam ölçümü (Google Ads) için çerez kullanmak istiyoruz. Bunlar yalnızca izninizle çalışır. <a href="/cerez-politikasi/">Çerez Politikası</a></p>' +
+  banner.innerHTML = '<p><span class="iz-l">Sitenin çalışması için zorunlu olanlar dışında, ziyaret ölçümü (Google Analytics) ve reklam ölçümü (Google Ads) için çerez kullanmak istiyoruz. Bunlar yalnızca izninizle çalışır.</span><span class="iz-s">Ziyaret ve reklam ölçümü için izninizle çerez kullanıyoruz.</span> <a href="/cerez-politikasi/">Ayrıntılar</a></p>' +
     '<div class="iz-cb-row"><button type="button" class="iz-ghost" data-cb="ayar">Tercihleri Yönet</button><button type="button" data-cb="red">Tümünü Reddet</button><button type="button" data-cb="kabul">Tümünü Kabul Et</button></div>';
   banner.hidden = !!pref;
   const dialog = document.createElement('div');

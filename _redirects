@@ -8,15 +8,7 @@
 /stor-perde-temizligi /koltuk-yikama/ 301
 /ulukent-seyrek-koltuk-yikama/ /ulukent-koltuk-yikama/ 301
 /ulukent-seyrek-koltuk-yikama /ulukent-koltuk-yikama/ 301
-/petek-temizleme/ / 301
-/petek-temizleme / 301
-/petek-temizligi/ / 301
-/petek-temizligi / 301
-/cigli-petek-temizleme/ / 301
-/cigli-petek-temizleme / 301
-/karsiyaka-petek-temizleme/ / 301
-/karsiyaka-petek-temizleme / 301
-/menemen-petek-temizleme/ / 301
-/menemen-petek-temizleme / 301
+/petek-temizleme/ /petek-temizligi/ 301
+/petek-temizleme /petek-temizligi/ 301
 /montaj-hizmetleri/ / 301
 /montaj-hizmetleri / 301

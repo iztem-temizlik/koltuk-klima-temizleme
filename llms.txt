@@ -9,7 +9,7 @@
 
 ## Doğrulanabilir işletme bilgileri
 - İşletme adı: İZTEM Koltuk Yıkama ve Klima Temizleme (kısa adı: İZTEM). Google İşletme Profili adı da budur.
-- Hizmet: koltuk takımı, L koltuk, kanepe, çekyat, berjer, deri ve suni deri koltuk, kumaş sandalye, yatak yüzeyi temizliği, evde yerinde halı ve yolluk yıkama (halı evden alınmaz), araç koltuğu temizliği (kumaş, deri, suni deri, alcantara), klima iç ünite/filtre temizliği (talep halinde dış ünite temizliği; klima montajı, gaz dolumu ve arıza onarımı yok).
+- Hizmet: koltuk takımı, L koltuk, kanepe, çekyat, berjer, deri ve suni deri koltuk, kumaş sandalye, yatak yüzeyi temizliği, evde yerinde halı ve yolluk yıkama (halı evden alınmaz), araç koltuğu temizliği (kumaş, deri, suni deri, alcantara), klima iç ünite/filtre temizliği (talep halinde dış ünite temizliği; klima montajı, gaz dolumu ve arıza onarımı yok), petek ve kalorifer tesisatı temizliği (makineyle, petekler sökülmeden; kombi bakımı ve onarımı yok).
 - Hizmet alanı: İzmir Çiğli, Menemen ve Karşıyaka. İlçe içindeki uygunluk randevu planına göre teyit edilir.
 - Hizmet türü: müşterinin adresinde yerinde temizlik. Müşteri kabul eden sabit mağaza bulunmaz.
 - Telefon: +90 543 810 80 96.
@@ -25,6 +25,7 @@
 - [Ana sayfa](https://iztem.com.tr/)
 - [Koltuk yıkama](https://iztem.com.tr/koltuk-yikama/)
 - [Klima temizliği](https://iztem.com.tr/klima-temizligi/) · uygulama videosu: https://www.youtube.com/shorts/Ai5YiqiV86c
+- [Petek temizliği](https://iztem.com.tr/petek-temizligi/): kombili evlerde makineyle, petekler sökülmeden tesisat temizliği; Çiğli, Karşıyaka, Menemen · [fiyatlar](https://iztem.com.tr/petek-temizleme-fiyatlari/)
 - [Tente temizliği](https://iztem.com.tr/tente-temizligi/): balkon, mafsallı/körüklü, kafe, restoran ve mağaza tentesi, bahçe şemsiyesi; yerinde
 - [Pergola temizliği](https://iztem.com.tr/pergola-temizligi/): otomatik/kumaşlı pergola, açılır kapanır tavan, zip perde, bioklimatik pergola kanalları
 - [Branda temizliği](https://iztem.com.tr/branda-temizligi/): şeffaf, mika ve PVC branda, kafe/restoran kapamaları, kış bahçesi, çadır brandası
@@ -73,6 +74,10 @@
 - [Koltuk ve yataktan kedi, köpek çişi kokusu nasıl çıkar?](https://iztem.com.tr/kedi-kopek-cisi-kokusu/): ilk 5 dakika, yapılmaması gerekenler, minder ve yatak, koku neden geri gelir
 - [Klima filtresi nasıl temizlenir?](https://iztem.com.tr/klima-filtresi-nasil-temizlenir/)
 - [Kışın ısıtmada kullanılan klimanın bakımı](https://iztem.com.tr/kisin-klima-bakimi/): ılık üfleme, buz çözme, dış ünite
+- [Peteklerin altı neden ısınmaz?](https://iztem.com.tr/peteklerin-alti-neden-isinmaz/)
+- [Kombi çalışıyor ama petekler ısınmıyor](https://iztem.com.tr/kombi-calisiyor-petekler-isinmiyor/)
+- [Petek temizliği ne zaman yapılmalı?](https://iztem.com.tr/petek-temizligi-ne-zaman-yapilmali/)
+- [Petek temizliği yakıtı azaltır mı?](https://iztem.com.tr/petek-temizligi-yakiti-azaltir-mi/)
 - [Sık sorulan sorular](https://iztem.com.tr/sik-sorulan-sorular/)
 
 ## Resmî işletme ve sosyal hesaplar
@@ -84,7 +89,7 @@
 - TikTok: https://www.tiktok.com/@iztemtemizlik
 
 ## Açıklama
-Petek temizliği, kombi bakımı ve montaj işleri (TV, avize, mobilya vb.) yapmıyoruz. Genel ev/ofis ve taşınma temizliği de hizmetlerimiz arasında değil. İş yeri döşeme temizliği, genel ofis temizliğinden farklıdır.
+Petek ve kalorifer tesisatı temizliği yapıyoruz; kombi bakımı, kombi arıza onarımı, parça değişimi, doğalgaz hattı işleri ve montaj işleri (TV, avize, mobilya vb.) yapmıyoruz. Genel ev/ofis ve taşınma temizliği de hizmetlerimiz arasında değil. İş yeri döşeme temizliği, genel ofis temizliğinden farklıdır.
 Bu metin bilgi amaçlıdır; arama motorlarında veya yapay zekâ yanıtlarında görünme garantisi sağlamaz.
 
 

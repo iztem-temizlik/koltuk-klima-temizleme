@@ -90,7 +90,7 @@
   }
   function position(anchor) {
     if (anchor.id === 'quote-link') return 'quote_form';
-    if (anchor.closest('.mobile-actions,.mobile-bar,.floating-wa')) return 'mobile_contact';
+    if (anchor.closest('.mobile-actions,.mobile-bar,.floating-wa,.zs-mbar')) return 'mobile_contact';
     if (anchor.closest('header')) return 'header';
     if (anchor.closest('footer')) return 'footer';
     if (anchor.closest('.hero,.service-hero,.hero-section')) return 'hero';
@@ -110,12 +110,23 @@
       anchor.href = url.toString();
     }
     if (enabled() && started) {
-      gtag('event', whatsapp ? 'whatsapp_click' : 'phone_click', {
+      const params = {
         send_to: measurementId,
         contact_position: position(anchor),
+        contact_method: whatsapp ? 'whatsapp' : 'phone',
         page_path: location.pathname,
         transport_type: 'beacon'
-      });
+      };
+      // Optional service context from the page (<body data-service data-district>) or the
+      // button itself. Only the district (ilçe) and a radiator count are sent; never a
+      // neighbourhood, address or message text.
+      const page = (document.body && document.body.dataset) || {};
+      const service = anchor.dataset.service || page.service;
+      const district = anchor.dataset.district || page.district;
+      if (service) params.service = service;
+      if (district) params.district = district;
+      if (anchor.dataset.petek) params.petek_sayisi = anchor.dataset.petek;
+      gtag('event', whatsapp ? 'whatsapp_click' : 'phone_click', params);
     }
     // Form messages stay outside href, so automatic outbound-link measurement cannot read them.
     if (whatsapp && anchor.dataset.waMessage && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {

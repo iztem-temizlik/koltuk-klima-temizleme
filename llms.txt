@@ -9,7 +9,7 @@
 
 ## Doğrulanabilir işletme bilgileri
 - İşletme adı: İZTEM Koltuk Yıkama ve Klima Temizleme (kısa adı: İZTEM). Google İşletme Profili adı da budur.
-- Hizmet: koltuk takımı, L koltuk, kanepe, çekyat, berjer, deri ve suni deri koltuk, kumaş sandalye, yatak yüzeyi temizliği, evde yerinde halı ve yolluk yıkama (halı evden alınmaz), araç koltuğu temizliği (kumaş, deri, suni deri, alcantara), klima iç ünite/filtre temizliği (talep halinde dış ünite temizliği; klima montajı, gaz dolumu ve arıza onarımı yok), petek ve kalorifer tesisatı temizliği (makineyle, petekler sökülmeden; kombi bakımı ve onarımı yok).
+- Hizmet: koltuk takımı, L koltuk, kanepe, çekyat, berjer, deri ve suni deri koltuk, kumaş sandalye, yatak yüzeyi temizliği, evde yerinde halı ve yolluk yıkama (halı evden alınmaz), araç koltuğu temizliği (kumaş, deri, suni deri, alcantara), klima iç ünite/filtre temizliği (talep halinde dış ünite temizliği; klima montajı, gaz dolumu ve arıza onarımı yok), petek ve kalorifer tesisatı temizliği (makineyle, kimyasalsız, petekler sökülmeden; temizlik sonrası hava alma, reglaj ayarı ve ısınma kontrolü; 6 petekli dairede kontroller dahil genellikle 1,5–2 saat; kombi bakımı ve onarımı yok).
 - Hizmet alanı: İzmir Çiğli, Menemen ve Karşıyaka. İlçe içindeki uygunluk randevu planına göre teyit edilir.
 - Hizmet türü: müşterinin adresinde yerinde temizlik. Müşteri kabul eden sabit mağaza bulunmaz.
 - Telefon: +90 543 810 80 96.
@@ -78,6 +78,9 @@
 - [Kombi çalışıyor ama petekler ısınmıyor](https://iztem.com.tr/kombi-calisiyor-petekler-isinmiyor/)
 - [Petek temizliği ne zaman yapılmalı?](https://iztem.com.tr/petek-temizligi-ne-zaman-yapilmali/)
 - [Petek temizliği yakıtı azaltır mı?](https://iztem.com.tr/petek-temizligi-yakiti-azaltir-mi/)
+- [Son petek neden ısınmaz? Reglaj ayarı](https://iztem.com.tr/son-petek-neden-isinmaz/)
+- [Petek temizliği ve kombi bakımı arasındaki fark](https://iztem.com.tr/petek-temizligi-ve-kombi-bakimi-farki/)
+- [Kimyasallı ve kimyasalsız petek temizliği](https://iztem.com.tr/kimyasalli-ve-kimyasalsiz-petek-temizligi/)
 - [Sık sorulan sorular](https://iztem.com.tr/sik-sorulan-sorular/)
 
 ## Resmî işletme ve sosyal hesaplar

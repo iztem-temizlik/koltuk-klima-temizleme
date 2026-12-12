@@ -9,7 +9,7 @@
 
 ## Doğrulanabilir işletme bilgileri
 - İşletme adı: İZTEM Koltuk Yıkama ve Klima Temizleme (kısa adı: İZTEM). Google İşletme Profili adı da budur.
-- Hizmet: koltuk takımı, L koltuk, kanepe, çekyat, berjer, deri ve suni deri koltuk, kumaş sandalye, yatak yüzeyi temizliği, evde yerinde halı ve yolluk yıkama (halı evden alınmaz), araç koltuğu temizliği (kumaş, deri, suni deri, alcantara), klima iç ünite/filtre temizliği (talep halinde dış ünite temizliği; klima montajı, gaz dolumu ve arıza onarımı yok), petek ve kalorifer tesisatı temizliği (makineyle, petekler sökülmeden; kombi bakımı ve onarımı yok).
+- Hizmet: koltuk takımı, L koltuk, kanepe, çekyat, berjer, deri ve suni deri koltuk, kumaş sandalye, yatak yüzeyi temizliği, evde yerinde halı ve yolluk yıkama (halı evden alınmaz), araç koltuğu temizliği (kumaş, deri, suni deri, alcantara), klima iç ünite/filtre temizliği (talep halinde dış ünite temizliği; klima montajı, gaz dolumu ve arıza onarımı yok), petek ve kalorifer tesisatı temizliği (makineyle, kimyasalsız, petekler sökülmeden; temizlik sonrası hava alma, reglaj ayarı ve ısınma kontrolü; 6 petekli dairede kontroller dahil genellikle 1,5–2 saat; kombi bakımı ve onarımı yok).
 - Hizmet alanı: İzmir Çiğli, Menemen ve Karşıyaka. İlçe içindeki uygunluk randevu planına göre teyit edilir.
 - Hizmet türü: müşterinin adresinde yerinde temizlik. Müşteri kabul eden sabit mağaza bulunmaz.
 - Telefon: +90 543 810 80 96.

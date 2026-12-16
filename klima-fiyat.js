@@ -9,9 +9,9 @@
   var KLIMA_FIYAT = {
     yil: 2026,
     tek: 2000,          // split klima, 1 cihaz (başlangıç)
-    tekBuyuk: null,     // 18.000–24.000 BTU, 1 cihaz
-    ikiKlima: null,     // aynı adreste 2 klima, toplam
-    ucVeUstu: null,     // aynı adreste 3 ve üzeri, cihaz başı
+    tekBuyuk: 2250,     // 18.000–24.000 BTU, 1 cihaz (başlangıç)
+    ikiKlima: 2750,     // aynı adreste 2 klima, toplam
+    ucVeUstu: 1500,     // aynı adreste 3 ve üzeri, cihaz başı
     ozelTeklifUstu: 9   // bu sayıdan fazlası özel teklif
   };
   var KAPASITE = [

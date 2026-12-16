@@ -83,12 +83,12 @@
         'Kesin fiyat; cihazın fotoğrafına, kirlenmeye ve erişime göre işe başlamadan önce bildirilir.' +
         (uzak ? (uzak[1] ? ' Bu bölgede yol ücreti varsa teklifte ayrıca yazılır.' : ' ' + ilce + ' için yol ücreti alınmaz.') : '');
       var kapAd = KAPASITE.filter(function (k) { return k[0] === kap; })[0][1];
-      var msg = 'Merhaba, İZTEM web sitenizden ulaşıyorum. Klima temizliği için fiyat almak istiyorum.\n\n' +
-        'İlçe / mahalle: ' + (ilce === 'Diğer ilçe' ? '' : ilce) + '\n' +
+      var msg = 'Merhaba İZTEM, klima temizliği yaptırmak istiyorum. Fiyat ve randevu bilgisi alabilir miyim?\n' +
+        'İlçe/Mahalle: ' + (ilce === 'Diğer ilçe' ? '' : ilce) + '\n' +
         'Klima sayısı: ' + ad + (adet > 1 ? (ayni ? ' (aynı adreste)' : ' (farklı adreslerde)') : '') + '\n' +
         'Kapasite: ' + kapAd + '\n' +
         (s.tutar ? 'Sitedeki başlangıç tutarı: ' + tl(s.tutar) + (s.tur === 'brut' ? ' (toplu indirim öncesi)' : '') + '\n' : '') +
-        '\nFiyat ve uygun randevu bilgisi alabilir miyim? İç ünitenin fotoğrafını da gönderiyorum.';
+        'İç ünitenin fotoğrafını da gönderiyorum.';
       wa.href = 'https://wa.me/' + TEL + '?text=' + encodeURIComponent(msg);
       wa.setAttribute('data-wa-message', msg);
       if (ilce) wa.setAttribute('data-district', ilce); else wa.removeAttribute('data-district');

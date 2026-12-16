@@ -67,3 +67,5 @@
 .zs-nav .dd-in a:after,.h-nav .dd-in a:after{display:none}
 .zs-nav .dd-in a:hover,.h-nav .dd-in a:hover{color:#8d6a00}
 @media(max-width:1100px){.dd-p{left:-120px}}
+
+@media(max-width:700px){.zs-panel{max-height:calc(100vh - 80px);padding-bottom:84px}}

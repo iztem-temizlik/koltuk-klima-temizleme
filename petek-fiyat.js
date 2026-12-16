@@ -82,6 +82,10 @@
     document.head.appendChild(st);
   }
 
+  // Hesaplayıcı kullanımı sayfa başına bir kez ölçülür (dönüşüm değildir, izin yoksa gönderilmez).
+  var olculdu = false;
+  function olc() { if (!olculdu && window.iztemOlcum && window.iztemOlcum('fiyat_hesaplama', {})) olculdu = true; }
+
   function hesaplayici(kok) {
     css();
     var ilceVarsayilan = kok.getAttribute('data-ilce') || 'Çiğli';
@@ -113,11 +117,12 @@
       var uzak = ILCELER.filter(function (x) { return x[0] === ilce; })[0];
       not.textContent = 'Tesisatın yapısı ve durumuna göre kesin fiyat değişebilir; net fiyat randevu öncesinde bildirilir.' +
         (uzak && uzak[1] ? ' Bu bölgede yol ücreti fiyat bildirilirken ayrıca yazılır.' : ' Bu ilçede yol ücreti alınmaz.');
-      var msg = 'Merhaba, İZTEM web sitenizden ulaşıyorum. Petek temizliği yaptırmak istiyorum.\n\n' +
+      var msg = 'Merhaba İZTEM, petek temizliği yaptırmak istiyorum.\n' +
         'İlçe/Mahalle: ' + (ilce === 'Diğer ilçe' ? '' : ilce) + '\n' +
         'Petek sayısı: ' + (ozel ? PETEK_FIYAT.ozelTeklifUstu + '’dan fazla' : adet) + '\n' +
-        'Yaşadığım ısınma problemi: ' + (sorunEl.value || '') + '\n\n' +
-        'Fiyat ve randevu bilgisi alabilir miyim?';
+        'Isınma problemi: ' + (sorunEl.value || '') +
+        (ozel ? '' : '\nSitedeki tahmini fiyat: ' + tl(fiyatBul(adet))) +
+        '\nFiyat ve randevu bilgisi alabilir miyim?';
       wa.href = 'https://wa.me/' + TEL + '?text=' + encodeURIComponent(msg);
       wa.setAttribute('data-wa-message', msg);
       wa.setAttribute('data-district', ilce);
@@ -126,11 +131,11 @@
     kok.querySelectorAll('.phc-step button').forEach(function (b) {
       b.addEventListener('click', function () {
         adet = Math.min(max, Math.max(1, adet + Number(b.getAttribute('data-d'))));
-        guncelle();
+        guncelle(); olc();
       });
     });
-    ilceEl.addEventListener('change', guncelle);
-    sorunEl.addEventListener('change', guncelle);
+    ilceEl.addEventListener('change', function () { guncelle(); olc(); });
+    sorunEl.addEventListener('change', function () { guncelle(); olc(); });
     guncelle();
   }
 

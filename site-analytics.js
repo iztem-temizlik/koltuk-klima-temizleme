@@ -113,7 +113,7 @@
     tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
     document.head.appendChild(tag);
   }
-  // Klima sayfaları: hesaplayıcı ve video gibi dönüşüm sayılmayan etkileşimler. İzin yoksa
+  // Hesaplayıcı (üç hizmet) ve klima videosu gibi dönüşüm sayılmayan etkileşimler. İzin yoksa
   // hiçbir şey gönderilmez (false döner). Adres, mahalle ve mesaj metni gönderilmez.
   window.iztemOlcum = function (name, extra) {
     if (!enabled() || !started || !['fiyat_hesaplama', 'video_izleme'].includes(name)) return false;
@@ -124,7 +124,7 @@
     gtag('event', name, Object.assign(params, extra || {}));
     return true;
   };
-  let lastKlimaContact = { key: '', t: 0 };
+  let lastContact = { key: '', t: 0 };
   function position(anchor) {
     if (anchor.id === 'quote-link') return 'quote_form';
     if (anchor.closest('.mobile-actions,.mobile-bar,.floating-wa,.zs-mbar')) return 'mobile_contact';
@@ -173,10 +173,11 @@
         // Tek tıklama = tek olay. Talep türü ayrı olay değil parametredir; çift dönüşüm oluşmaz.
         params.talep_turu = anchor.dataset.talep || 'genel';
         if (anchor.dataset.klima) params.klima_sayisi = anchor.dataset.klima;
-        const key = params.contact_method + params.contact_position + params.talep_turu, now = Date.now();
-        send = !(lastKlimaContact.key === key && now - lastKlimaContact.t < 3000);
-        if (send) lastKlimaContact = { key: key, t: now };
       }
+      // Aynı düğmeye 3 saniye içinde tekrar dokunmak yeni bir iletişim sayılmaz (bütün sayfalar).
+      const key = params.contact_method + params.contact_position + (params.talep_turu || ''), now = Date.now();
+      send = !(lastContact.key === key && now - lastContact.t < 3000);
+      if (send) lastContact = { key: key, t: now };
       if (send) gtag('event', whatsapp ? 'whatsapp_click' : 'phone_click', params);
     }
     // Form messages stay outside href, so automatic outbound-link measurement cannot read them.

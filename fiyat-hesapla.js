@@ -62,7 +62,8 @@
       '.fh-sum small{display:block;margin-top:4px;font-size:.9rem;color:#c3cad0}.fh-sum small[hidden],.fh-takim[hidden]{display:none}' +
       '.fh-takim{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;padding:12px 14px;border-radius:12px;background:#fbf3d9;font-weight:600;font-size:.95rem}.fh-takim input{width:20px;height:20px;flex:none;margin:1px 0 0}' +
       '.fh-note{font-size:.88rem;opacity:.75;margin:8px 0 0}' +
-      '.fh .b{width:100%;justify-content:center;margin-top:6px}';
+      '.fh .b{width:100%;justify-content:center;margin-top:6px}' +
+      '@media(max-width:700px){.fh-sum{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom));z-index:5;padding:11px 14px;box-shadow:0 0 0 4px #fff}.fh-sum b{font-size:1.3rem}}';
     document.head.appendChild(st);
   }
 

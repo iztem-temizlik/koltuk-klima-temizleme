@@ -282,7 +282,23 @@
     if (!t) return; e.preventDefault(); openDialog(t);
   });
   window.iztemCerezTercihleri = function () { openDialog(); };
-  function mount() { document.body.appendChild(banner); document.body.appendChild(dialog); }
+  function mount() { document.body.appendChild(banner);
+  // Telefonda çubuk, ilk ekrandaki ana WhatsApp/Ara düğmesinin üstüne gelecekse ilk kaydırmaya kadar bekler. İzin yokken ölçüm yine yapılmaz.
+  if (!pref && window.innerWidth <= 700 && window.scrollY < 10) {
+    const k = banner.getBoundingClientRect();
+    const ortulen = [...document.querySelectorAll('main a[href*="wa.me"], main a[href^="tel:"]')].some(function (a) {
+      const r = a.getBoundingClientRect(); return r.width && r.top < k.bottom && r.bottom > k.top;
+    });
+    if (ortulen) {
+      banner.hidden = true;
+      const goster = function () {
+        if (window.scrollY < 120) return;
+        window.removeEventListener('scroll', goster);
+        if (!pref) banner.hidden = false;
+      };
+      window.addEventListener('scroll', goster, { passive: true });
+    }
+  } document.body.appendChild(dialog); }
   if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
   start();
   function carryAll() { document.querySelectorAll('a[href]').forEach(carryClickIds); }

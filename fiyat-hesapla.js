@@ -13,7 +13,7 @@
     ['chtakim', 'Chester koltuk takımı', 3500],
     ['sandalye', 'Kumaş sandalye (koltukla birlikte)', 150],
     ['tekyatak', 'Tek kişilik yatak', 1000],
-    ['ciftyatak', 'Çift kişilik yatak', 1400]
+    ['ciftyatak', 'Çift kişilik yatak', 1500]
   ];
   var EKLER = [
     ['leke', 'Eski leke var'],

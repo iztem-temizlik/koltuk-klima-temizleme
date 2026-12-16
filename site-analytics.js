@@ -113,6 +113,18 @@
     tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
     document.head.appendChild(tag);
   }
+  // Klima sayfaları: hesaplayıcı ve video gibi dönüşüm sayılmayan etkileşimler. İzin yoksa
+  // hiçbir şey gönderilmez (false döner). Adres, mahalle ve mesaj metni gönderilmez.
+  window.iztemOlcum = function (name, extra) {
+    if (!enabled() || !started || !['fiyat_hesaplama', 'video_izleme'].includes(name)) return false;
+    const page = (document.body && document.body.dataset) || {};
+    const params = { send_to: measurementId, page_path: location.pathname };
+    if (page.service) params.service = page.service;
+    if (page.district) params.district = page.district;
+    gtag('event', name, Object.assign(params, extra || {}));
+    return true;
+  };
+  let lastKlimaContact = { key: '', t: 0 };
   function position(anchor) {
     if (anchor.id === 'quote-link') return 'quote_form';
     if (anchor.closest('.mobile-actions,.mobile-bar,.floating-wa,.zs-mbar')) return 'mobile_contact';
@@ -122,6 +134,11 @@
     return 'content';
   }
   document.addEventListener('click', function (event) {
+    const video = event.target.closest && event.target.closest('[data-yt]');
+    if (video) {
+      if (document.body.dataset.service === 'klima_temizligi') window.iztemOlcum('video_izleme', { video_id: video.dataset.yt });
+      return;
+    }
     const anchor = event.target.closest && event.target.closest('a[href]');
     if (!anchor || event.defaultPrevented) return;
     let url;
@@ -151,7 +168,16 @@
       if (service) params.service = service;
       if (district) params.district = district;
       if (anchor.dataset.petek) params.petek_sayisi = anchor.dataset.petek;
-      gtag('event', whatsapp ? 'whatsapp_click' : 'phone_click', params);
+      let send = true;
+      if (page.service === 'klima_temizligi') {
+        // Tek tıklama = tek olay. Talep türü ayrı olay değil parametredir; çift dönüşüm oluşmaz.
+        params.talep_turu = anchor.dataset.talep || 'genel';
+        if (anchor.dataset.klima) params.klima_sayisi = anchor.dataset.klima;
+        const key = params.contact_method + params.contact_position + params.talep_turu, now = Date.now();
+        send = !(lastKlimaContact.key === key && now - lastKlimaContact.t < 3000);
+        if (send) lastKlimaContact = { key: key, t: now };
+      }
+      if (send) gtag('event', whatsapp ? 'whatsapp_click' : 'phone_click', params);
     }
     // Form messages stay outside href, so automatic outbound-link measurement cannot read them.
     if (whatsapp && anchor.dataset.waMessage && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {

@@ -1,0 +1,69 @@
+/* Klima sayfaları: açılış alanı, hesaplayıcı, parça şeması. page.css üzerine eklenir. */
+.k-hero .hero-in{grid-template-areas:"a c" "b c";grid-template-rows:auto 1fr;gap:0 64px;align-items:start;padding:44px 0 72px}
+.k-a{grid-area:a}.k-b{grid-area:b}.k-hero .ph-img{grid-area:c;align-self:center}
+.k-hero h1{max-width:17ch;font-size:clamp(36px,4.2vw,56px)}
+.k-hero .lead{margin:20px 0 22px}
+.k-hero .ph-img{max-width:540px}
+.k-hero .ph-img img{aspect-ratio:817/470}
+.k-hero .ph-img figcaption{position:static;background:none;padding:10px 2px 0;color:#aab2b8;backdrop-filter:none;-webkit-backdrop-filter:none}
+.k-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 18px}
+.k-price b{font:750 30px/1.1 "Bricolage Grotesque",sans-serif;color:var(--y);letter-spacing:-.02em}
+.k-price a{color:#fff;font-weight:700;text-underline-offset:4px;text-decoration-color:var(--y);padding:8px 0}
+.k-trust{display:flex;flex-wrap:wrap;gap:8px 26px;margin:22px 0 0;padding-top:18px;border-top:1px solid #ffffff1a;font-size:15px;color:#c3cad0}
+.k-trust a{color:inherit}.k-trust b{color:#fff}
+.k-sec{padding:84px 0}
+.k-calc{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.k-calc .sh{margin-bottom:22px}
+.k-list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.k-list li{padding-left:18px;border-left:3px solid var(--y);color:#3a4148}
+.k-list b{display:block;color:var(--ink)}
+.kh{background:#fff;border-radius:22px;padding:26px;box-shadow:0 1px 0 var(--line),0 30px 60px -45px #0006}
+.kh-f{border:0;margin:0 0 20px;padding:0;min-width:0}
+.kh-l{display:block;font-weight:750;font-size:16px;margin:0 0 8px;padding:0}
+.kh-step{display:flex;align-items:center;gap:14px}
+.kh-step button{width:50px;height:50px;border-radius:50%;border:1px solid #b9b2a5;background:var(--paper);font-size:24px;line-height:1;color:var(--ink);cursor:pointer}
+.kh-step output{min-width:40px;text-align:center;font:750 26px "Bricolage Grotesque",sans-serif}
+.kh-ayni{display:flex;align-items:center;gap:10px;margin:-6px 0 20px;min-height:44px;font-weight:600}
+.kh-ayni[hidden]{display:none}.kh-ayni input{width:22px;height:22px;accent-color:var(--ink)}
+.kh-kap{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kh-kap label{position:relative;cursor:pointer}
+.kh-kap input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.kh-kap span{display:block;height:100%;padding:12px 14px;border:1.5px solid #cfc8bb;border-radius:12px}
+.kh-kap b{display:block;font-size:15.5px;line-height:1.3}.kh-kap small{color:var(--mut);font-size:13.5px}
+.kh-kap input:checked+span{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:#fbf3d9}
+.kh-kap input:focus-visible+span{outline:3px solid var(--y);outline-offset:2px}
+.kh select{width:100%;min-height:50px;border:1.5px solid #cfc8bb;border-radius:12px;padding:0 12px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+.kh-sum{margin:0 0 14px;padding:18px;border-radius:14px;background:var(--ink);color:#fff}
+.kh-sum span{font-size:15px;color:#c3cad0}.kh-sum b{display:block;font:750 32px/1.2 "Bricolage Grotesque",sans-serif;color:var(--y)}
+.kh-sum small{display:block;font-size:14px;line-height:1.45;color:#dfe3e6;margin-top:4px}.kh-sum small[hidden]{display:none}
+.kh .b{width:100%}.kh-note{margin-top:12px;font-size:14px;color:var(--mut)}
+.k-ba{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.k-ba .ba{aspect-ratio:732/540;max-width:640px}
+.k-ba .sh{margin-bottom:20px}
+.k-parts{display:grid;grid-template-columns:.95fr 1.05fr;gap:56px;align-items:start}
+.k-fig{margin:0;background:#fff;border-radius:22px;padding:22px;position:sticky;top:96px}
+.k-fig svg{width:100%;height:auto;display:block}.k-fig figcaption{font-size:14px;color:var(--mut);margin-top:10px}
+.k-pl{list-style:none;margin:0;padding:0;counter-reset:p}
+.k-pl li{counter-increment:p;display:grid;grid-template-columns:36px 1fr;gap:16px;padding:18px 0;border-top:1px solid #d9d2c5}
+.k-pl li:before{content:counter(p);width:36px;height:36px;border-radius:50%;background:var(--y);font-weight:800;display:grid;place-items:center}
+.k-pl h3{font-size:20px;line-height:1.3;margin-bottom:4px}.k-pl p{color:#4a525a;font-size:16px}
+.k-media{display:grid;gap:22px;align-content:start;justify-items:center}
+.k-vid{position:relative;width:100%;max-width:300px;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#000}
+.k-vid button{all:unset;cursor:pointer;position:absolute;inset:0;display:block}
+.k-vid button:focus-visible{outline:3px solid var(--y);outline-offset:-5px}
+.k-vid img{width:100%;height:100%;object-fit:cover}
+.k-vid button span{position:absolute;left:50%;top:50%;translate:-50% -50%;width:68px;height:68px;border-radius:50%;background:var(--y);color:var(--ink);display:grid;place-items:center}
+.k-cap{font-size:14px;color:#aab2b8;text-align:center}.k-cap a{color:#fff}
+.k-rev{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.k-rev figure{margin:0;background:#fff;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:16px;justify-content:space-between}
+.k-rev blockquote{margin:0;font-size:16.5px}.k-rev figcaption{font-size:14px;color:var(--mut)}.k-rev figcaption b{display:block;color:var(--ink);font-size:15px}
+.k-mah{margin-top:24px;background:#fff;border-radius:16px;padding:0 22px}
+.k-mah summary{cursor:pointer;font-weight:700;padding:18px 0}.k-mah .chips{margin:0 0 20px}
+.k-rail figure img{aspect-ratio:4/3.6}
+@media(max-width:980px){.k-calc,.k-ba,.k-parts{grid-template-columns:1fr;gap:30px}.k-fig{position:static}.k-rev{grid-template-columns:1fr}
+ .k-hero .hero-in{grid-template-columns:1fr;grid-template-areas:"a" "c" "b";grid-template-rows:none;gap:0;padding:26px 0 44px}.k-hero .ph-img{justify-self:stretch;max-width:640px;margin:0 0 18px}}
+@media(max-width:700px){.k-sec{padding:60px 0}.k-hero .hero-in{padding:18px 0 34px}.k-hero .crumb{margin-bottom:12px}.k-hero .eye{display:none}.k-hero h1{font-size:clamp(29px,8.2vw,38px);max-width:none}
+ .k-hero .lead{margin:12px 0 16px;font-size:16px;line-height:1.5}.k-hero .ph-img img{border-radius:16px}.k-hero .ph-img figcaption{font-size:13px;padding-top:6px}.k-price{margin-bottom:14px}.k-price b{font-size:26px}
+ .kh{padding:18px;border-radius:18px}.kh-kap span{padding:10px 11px}.kh-kap b{font-size:14.5px}.kh-sum b{font-size:28px}.k-fig{padding:14px}}
+@media(max-width:980px){.k-calc{display:flex;flex-direction:column;align-items:stretch;gap:0}.k-calc>div:first-child{display:contents}.k-calc [data-klima-hesapla]{order:1;margin-bottom:26px}.k-calc .k-list{order:2}.k-calc .note{order:3}}
+.k-calc .ph-img,.k-ba .ph-img img{max-height:520px}

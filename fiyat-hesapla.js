@@ -140,17 +140,19 @@
     var bolge = el.getAttribute('data-bolge') || '';
     var uzak = el.getAttribute('data-uzak') === '1';
     var kisa = el.hasAttribute('data-kisa'); // az seçilen ürünler açılır listede durur
+    var once = (el.getAttribute('data-once') || '').split(',').filter(Boolean); // yalnız bu ürünler açık listede durur
     var adet = {};
     var html = '<div class="fh"><h3>Fiyat Hesapla</h3><p class="fh-sub">Yıkatmak istediklerinizi seçin, başlangıç fiyatını görün ve tek dokunuşla WhatsApp’tan fiyat isteyin.</p>';
     var satir = { ana: '', diger: '' };
-    URUNLER.forEach(function (u) {
+    var sira = URUNLER.slice().sort(function (a, b) { var x = once.indexOf(a[0]), y = once.indexOf(b[0]); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y); });
+    sira.forEach(function (u) {
       adet[u[0]] = 0;
-      satir[kisa && DIGER.indexOf(u[0]) > -1 ? 'diger' : 'ana'] += '<div class="fh-row"><span>' + u[1] + '<small>' + tl(u[2]) + '’den</small></span>' +
+      satir[(once.length ? once.indexOf(u[0]) < 0 : kisa && DIGER.indexOf(u[0]) > -1) ? 'diger' : 'ana'] += '<div class="fh-row"><span>' + u[1] + '<small>' + tl(u[2]) + '’den</small></span>' +
         '<span class="fh-step"><button type="button" data-k="' + u[0] + '" data-d="-1" aria-label="' + u[1] + ' azalt">−</button>' +
         '<output id="fh-' + u[0] + '-' + Math.random().toString(36).slice(2, 7) + '" data-o="' + u[0] + '">0</output>' +
         '<button type="button" data-k="' + u[0] + '" data-d="1" aria-label="' + u[1] + ' artır">+</button></span></div>';
     });
-    html += satir.ana + (satir.diger ? '<details class="fh-diger"><summary>Chester, U köşe, sandalye ve yatak ekle</summary>' + satir.diger + '</details>' : '');
+    html += satir.ana + (satir.diger ? '<details class="fh-diger"><summary>' + (once.length ? 'Diğer koltuk, sandalye ve yatakları ekle' : 'Chester, U köşe, sandalye ve yatak ekle') + '</summary>' + satir.diger + '</details>' : '');
     html += '<label class="fh-takim" data-tk hidden><input type="checkbox" checked data-ayni><span></span></label>';
     html += '<div class="fh-ek"><b>Varsa işaretleyin:</b>';
     EKLER.forEach(function (e) { html += '<label><input type="checkbox" data-e="' + e[0] + '"> ' + e[1] + '</label>'; });

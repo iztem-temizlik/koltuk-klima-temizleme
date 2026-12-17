@@ -27,65 +27,71 @@ html[data-mv=LKP] .mv>.mv-l{order:0}
 .h-menu-panel{max-height:calc(100vh - 96px);overflow:auto;padding-bottom:84px!important}.h-menu-panel hr{border:0;border-top:1px solid #eee;margin:6px 8px;width:auto}
 .hs-cap .hs-n{font-weight:600;letter-spacing:0;text-transform:none;font-size:12.5px;color:#c3cad0}
 
-/* === FERAH ANA SAYFA (17 Aralık 2026) === */
-:root{--ink:#141413;--ink2:#1d1d1b;--ink3:#2d2d2a;--y:#ffe400;--y2:#fff05c;--paper:#fff;--alt:#f6f6f3;--line:#e6e6e1;--mut:#5c5e5b;--r:16px;--hh:86px}
+/* İZTEM ana sayfası */
+:root{--ink:#141413;--ink2:#1d1d1b;--ink3:#2d2d2a;--y:#ffe400;--y2:#fff05c;--paper:#fff;--alt:#f6f6f3;--line:#e6e6e1;--mut:#5c5e5b;--r:16px;--hh:86px;--yan:7.15%}
 body{font-size:16px}
 h1,h2,h3{font-weight:700;letter-spacing:-.035em}
-.w{width:min(1300px,100% - 48px)}
-.h{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none}
-.iz-logo{height:54px}
-.h-nav{gap:32px;margin:0 auto}
-.h-nav a{color:var(--ink);font-weight:700;font-size:16px}
-.h-tel2{min-height:52px;padding:0 22px;font-size:17px;border-radius:11px;gap:9px}
-.h-tel2 svg{width:18px;height:18px;color:var(--y)}
-.t-m{display:none}
+.w{width:min(1300px,100% - 2 * var(--yan))}
+.h{background:white;backdrop-filter:none;-webkit-backdrop-filter:none}
+.h-in{height:calc(var(--hh) - 1px);gap:clamp(16px,2vw,32px)}
+.h-logo .iz-logo{width:clamp(149px,12.4vw,186px);height:auto}
+.h-nav{gap:clamp(22px,2.45vw,46px);margin:0 auto}
+.h-nav a{color:var(--ink);font-weight:700;font-size:16px;letter-spacing:-.016em}
 .b{font-weight:700}
 .b-ink:hover{background:var(--ink3)}
-.yh{position:relative;background:var(--ink);color:#fff;overflow:hidden;isolation:isolate}
+.h-tel2{min-height:48px;padding:0 21px;font-size:17px;border-radius:11px;gap:10px}
+.h-tel2 svg{width:20px;height:20px;color:var(--y)}
+.t-m{display:none}
+.yh{position:relative;background:#151514;color:white;overflow:hidden;isolation:isolate}
 .yh-img{position:absolute;z-index:-1;inset:0}
-.yh-img img{width:100%;height:100%;object-fit:cover;object-position:100% 68%}
-.yh-img:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#141413f7 0,#141413eb 18%,#141413b8 36%,#14141338 54%,#14141300 66%)}
-.yh-in{min-height:586px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:48px 0}
-.yh-loc{display:flex;align-items:center;gap:9px;font-weight:700;font-size:17.5px}
-.yh-loc svg{width:19px;height:19px;color:var(--y)}
-.yh-loc i{font-style:normal}
-.yh-t{margin:16px 0 0;font:700 clamp(52px,5.3vw,74px)/1.08 "Manrope",sans-serif;letter-spacing:-.045em}
+.yh-img img{width:100%;height:100%;object-fit:cover;object-position:60% 52%}
+.yh-img:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0c0d0dca,#0d0e0ea8 24%,#10111163 44%,#0000000a 66%,transparent 78%),linear-gradient(0deg,#09080537,transparent 40%)}
+.yh-in{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:clamp(525px,40vw,640px);padding:clamp(48px,4.3vw,77px) 0}
+.yh-loc{display:flex;align-items:center;gap:.6em;font-weight:700;font-size:17px;line-height:1.35}
+.yh-loc svg{width:1.24em;height:1.24em;color:var(--y);stroke-width:2.25}
+.yh-loc i{font-style:normal;font-size:1.1em}
+.yh-t{margin:1.28rem 0 0;font:700 clamp(60px,5.07vw,84px)/1.06 Manrope,sans-serif;letter-spacing:-.044em;word-spacing:.07em;-webkit-text-stroke:.018em}
 .yh-t em{display:block;font-style:normal;color:var(--y)}
-.yh-s{margin:20px 0 26px;max-width:490px;font-size:19px;line-height:1.5;color:#f1f1ee}
-.yh-s h1{display:inline;font:inherit;letter-spacing:0}
-.yh-cta .b{min-height:60px;padding:0 24px;font-size:17px;border-radius:11px}
-.yh .b-line{background:#14141366;box-shadow:inset 0 0 0 1.5px #ffffffa6}
-.yh .b-line:hover{box-shadow:inset 0 0 0 1.5px var(--y)}
-.yh-g{display:inline-flex;align-items:center;gap:8px;margin-top:26px;min-height:28px;font-size:16px;text-decoration:none;color:#fff}
-.y-st{color:#ffb800;letter-spacing:1px;font-size:19px;line-height:1}
-.yh-g span:last-child{border-left:1px solid #ffffff59;padding-left:11px;margin-left:3px}
-.yh-n{position:absolute;right:12px;bottom:10px;font-size:11.5px;color:#fff;background:#14141399;padding:3px 8px;border-radius:6px}
+.yh-s{font-size:clamp(18px,1.42vw,22px);line-height:1.48;letter-spacing:-.008em;max-width:23.5em;margin:1.25rem 0 1.84rem;color:#fafafa;text-wrap:pretty}
+.yh-s h1{display:inline;font:inherit;letter-spacing:inherit}
+.yh-cta{gap:14px}
+.yh-cta .b{min-height:56px;padding:0 24px;font-size:17px;line-height:1.1;letter-spacing:-.015em;gap:11px;border-radius:11px}
+.yh-cta .b svg{width:1.37em;height:1.37em}
+.yh .b-line{background:#1b1a1838;box-shadow:inset 0 0 0 1.4px #ffffffb5}
+.yh .b-line:hover{background:#fff;color:var(--ink);box-shadow:none}
+.yh-g{display:inline-flex;align-items:center;gap:10px;margin-top:1.94rem;font-size:15.5px;line-height:1.3;text-decoration:none;color:white;white-space:nowrap}
+.yh-g img{height:24px;width:24px}
+.yh-g b{font-size:18px}
+.y-st{color:#ffbf15;letter-spacing:1px;font-size:19px;line-height:1}
+.yh-g span:last-child{border-left:1px solid #ffffff65;padding-left:14px;margin-left:4px}
 .sec{padding:84px 0}
 .ya{background:var(--alt)}
-.ys{padding:56px 0 48px}
-.ys-h{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}
-.ys-h h2{font-size:42px}
-.ys-h a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 15px;border:1px solid var(--line);border-radius:11px;font-weight:700;font-size:14.5px;text-decoration:none}
+.ys{padding:clamp(42px,3.6vw,64px) 0 clamp(38px,3.8vw,70px)}
+.ys-h{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:clamp(23px,2vw,34px)}
+.ys-h h2{font-size:clamp(32px,2.75vw,46px);line-height:1.12;-webkit-text-stroke:.018em;letter-spacing:-.038em}
+.ys-h a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid #dcdcd8;border-radius:10px;font-size:16px;font-weight:700;letter-spacing:-.015em;white-space:nowrap;text-decoration:none}
 .ys-h a:hover{border-color:var(--ink)}
-.ys-h svg{width:18px;height:18px}
-.ycs{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
-.yc{position:relative;display:block;aspect-ratio:1.366;border-radius:16px;overflow:hidden;color:#fff;text-decoration:none;background:var(--ink);isolation:isolate}
-.yc img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--e)}
-.yc:hover img{transform:scale(1.03)}
-.yc:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#141413eb 0,#141413a8 28%,#14141300 60%)}
-.yc-i,.yc-b,.yc-p,.yc-n{position:absolute;z-index:1}
-.yc-i{left:22px;top:22px;width:53px;height:53px;border-radius:11px;background:var(--y);color:var(--ink);display:grid;place-items:center}
-.yc-i svg{width:32px;height:32px}
-.yc-n{right:12px;top:12px;font-size:11px;line-height:1.3;background:#141413a6;padding:3px 7px;border-radius:6px}
-.yc-b{left:26px;right:84px;bottom:24px;font-size:16.5px;line-height:1.45}
-.yc-b b{display:block;font:700 27px/1.25 "Manrope",sans-serif;letter-spacing:-.03em;margin-bottom:3px}
+.ys-h svg{width:20px;height:20px}
+.ycs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,1.7vw,26px)}
+.yc{--pad:clamp(18px,1.75vw,29px);position:relative;display:block;width:100%;min-width:0;aspect-ratio:1.37;min-height:242px;border-radius:16px;overflow:hidden;color:#fff;text-decoration:none;background:var(--ink);isolation:isolate}
+.yc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s var(--e)}
+.yc:hover img{transform:scale(1.035)}
+.yc:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 25%,#0909081a 45%,#080908b0 81%,#0a0909d9)}
+.yc-i,.yc-b,.yc-p{position:absolute;z-index:1}
+.yc-i{top:20px;left:20px;width:48px;height:48px;border-radius:13px;background:var(--y);color:var(--ink);display:grid;place-items:center}
+.yc-i svg{width:28px;height:28px}
+.yc-b{left:var(--pad);bottom:var(--pad);right:calc(var(--pad) + 48px);font-size:16px;line-height:1.36;letter-spacing:-.016em}
+.yc-b b{display:block;font:700 clamp(23px,1.9vw,31px)/1.18 Manrope,sans-serif;letter-spacing:-.036em;word-spacing:.037em;margin-bottom:7px}
 .yc-b em{font-style:normal;font-weight:700;color:var(--y);white-space:nowrap}
-.yc-p{right:24px;bottom:26px;width:44px;height:44px;border:1px solid #ffffffa6;border-radius:50%;display:grid;place-items:center}
-.yc-p svg{width:18px;height:18px}
-.yo{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 34px;margin-top:26px;font-size:16.5px}
+.yc-p{right:var(--pad);bottom:var(--pad);width:40px;height:40px;border:1px solid #ffffffae;border-radius:50%;display:grid;place-items:center}
+.yc-p svg{width:21px;height:21px}
+.yc:hover .yc-p{background:white;color:var(--ink)}
+.yo{display:flex;flex-wrap:wrap;justify-content:center;gap:4px clamp(16px,2.1vw,32px);margin-top:23px;font-size:16px}
 .yo a,.yo b{padding:9px 0}
 .yo a{color:var(--mut);text-decoration:none}
 .yo a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.ys-not{margin:13px 0 0;text-align:center;font-size:14px;color:var(--mut)}
+.ys-not a{color:inherit;text-underline-offset:3px}
 .sh{margin-bottom:30px}
 .sh h2,.price h2{font-size:40px}
 .sub{font-size:16.5px;margin-top:10px}
@@ -112,7 +118,7 @@ h1,h2,h3{font-weight:700;letter-spacing:-.035em}
 .rv-card,.score,.rail figure{box-shadow:none!important;border:1px solid var(--line)}
 .rv-card blockquote:before,.score .stars{color:#ffb800}
 .faq details{box-shadow:none;border:1px solid var(--line)}
-.rail{padding-inline:max(24px,calc((100% - 1300px)/2));scroll-padding-inline:max(24px,calc((100% - 1300px)/2))}
+.rail{padding-inline:max(var(--yan),calc((100% - 1300px)/2));scroll-padding-inline:max(var(--yan),calc((100% - 1300px)/2))}
 .surec{margin-top:56px}
 .surec h3{font-size:24px;margin-bottom:22px}
 .rail figure button.zm{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
@@ -167,63 +173,157 @@ dialog.yd,dialog.yf{border:0;padding:0;color:var(--ink)}
 #iz-cb,#iz-cd,#iz-cb button,#iz-cd button{font-family:"DM Sans",sans-serif!important}
 .mbar{transition:transform .25s var(--e),visibility .25s}
 .mbar.gizli{transform:translateY(110%);visibility:hidden}
-@media(max-width:980px){
-.h-tel2{margin-left:auto}
-.h-in{gap:8px}
-.h-menu{margin-left:0}
-.h-menu summary{border:0}
-.steps{grid-template-columns:1fr 1fr}
-.ycs{gap:14px}
+@media(min-width:1800px){
+ .yh-in{min-height:36vw}
+ .yh-img img{object-position:61% 66%}
 }
-@media(max-width:800px){
-.ycs{grid-template-columns:1fr}
-.yc{aspect-ratio:1.5}
-.yh-img{position:relative;display:block;inset:auto;z-index:0;aspect-ratio:1.42}
-.yh-img img{object-position:60% 50%}
-.yh-img:after{background:linear-gradient(0deg,#141413 0,#141413d9 14%,#14141300 42%)}
-.yh-in{position:relative;margin-top:-46px;padding:0 0 32px}
-.yh-t{margin-top:12px;font-size:clamp(34px,10.2vw,46px)}
-.yh-s{margin:14px 0 20px;font-size:16px;max-width:none}
-.yh-n{top:10px;bottom:auto}
+@media(max-width:1200px){
+ :root{--yan:5%;--hh:78px}
+ .h-nav{gap:1.65vw}
+ .h-nav a{font-size:15px}
+ .h-tel2{font-size:16px;padding:0 16px}
+ .yc{aspect-ratio:1.21}
+ .yc-i{width:44px;height:44px;top:16px;left:16px}
+ .yc-b{font-size:15px}
+}
+@media(max-width:1000px){
+ :root{--hh:73px}
+ .h-nav{display:none}
+ .h-tel2{margin-left:auto}
+ .h-menu{display:block;margin-left:0}
+ .h-menu summary{border:none;width:36px}
+ .h-logo .iz-logo{width:144px}
+ .yh-in{min-height:480px;padding:45px 0}
+ .yh-img img{object-position:62% 50%}
+ .yh-img:after{background:linear-gradient(90deg,#0f1010de,#0e0e0eb8 26%,#0c0c0c72 51%,transparent 88%),linear-gradient(0deg,#080a0a55,transparent 48%)}
+ .yh-t{font-size:clamp(45px,6vw,58px);margin-top:16px}
+ .yh-loc{font-size:16px}
+ .yh-s{font-size:17px;max-width:22em;margin:16px 0 25px}
+ .yh-cta .b{min-height:52px;font-size:16px;padding:0 18px}
+ .yh-g{margin-top:26px}
+ .ycs{gap:13px}
+ .yc{aspect-ratio:1.05;min-height:224px;--pad:16px}
+ .yc-b{font-size:14.5px;right:var(--pad)}
+ .yc-b b{font-size:20px}
+ .yc-i{top:14px;left:14px;height:40px;width:40px;border-radius:10px}
+ .yc-i svg{width:25px;height:25px}
+ .yc-p{display:none}
+}
+@media(max-width:980px){
+ .steps{grid-template-columns:1fr 1fr}
+ .ba-card,.area,.faq>*{min-width:0}
+}
+@media(max-width:740px){
+ :root{--hh:68px;--yan:5.5%}
+ .h-in{gap:13px}
+ .h-logo .iz-logo{width:133px}
+ .h-menu summary{width:30px}
+ .h-menu summary span{width:23px}
+ .t-d{display:none}
+ .t-m{display:inline}
+ .h-tel2{min-height:40px;padding:0 14px;border-radius:9px;gap:7px;font-size:14.5px}
+ .h-tel2 svg{width:16px;height:16px}
+ .yh-img{display:block;position:relative;inset:auto;height:clamp(255px,70vw,351px)}
+ .yh-img img{object-position:50% center}
+ .yh-img:after{bottom:-1px;background:linear-gradient(0deg,#151514 1%,#151514de 8%,#15151463 25%,transparent 44%)}
+ .yh-in{position:relative;min-height:0;margin-top:-36px;padding:0 0 32px}
+ .yh-loc{font-size:15px;gap:.5em}
+ .yh-loc svg{height:1.2em;width:1.2em}
+ .yh-t{font-size:clamp(34px,10.68vw,56px);line-height:1.075;letter-spacing:-.04em;margin-top:14.7px}
+ .yh-s{font-size:16.6px;line-height:1.47;max-width:24.5em;margin:16px 0 22px}
+ .yh-cta{display:flex;flex-wrap:nowrap;gap:8px;width:min(100%,450px)}
+ .yh-cta .b{width:auto;min-height:50px;font-size:clamp(14px,3.68vw,16px);padding:0 8px;gap:.5em;flex:1 0 auto;letter-spacing:-.015em}
+ .yh-cta .b svg{width:1.26em;height:1.26em}
+ .yh .hero-cta .b-line{display:inline-flex}
+ .yh-g{margin-top:23px;gap:8px;font-size:14.25px}
+ .yh-g img{width:21px;height:21px}
+ .yh-g b{font-size:16px}
+ .y-st{font-size:16px;letter-spacing:0}
+ .yh-g span:last-child{padding-left:11px;margin-left:3px}
+ .ys{padding:31px 0 34px}
+ .ys-h{margin-bottom:19px;gap:12px}
+ .ys-h h2{font-size:clamp(28px,6.7vw,34px)}
+ .ys-h a{min-height:42px;border:none;padding:0;font-size:15px}
+ .ys-h svg{width:18px;height:18px}
+ .ycs{grid-template-columns:minmax(0,1fr);gap:16px}
+ .yc{aspect-ratio:1.65;min-height:210px;--pad:20px}
+ .yc-i{top:16px;left:16px;width:44px;height:44px}
+ .yc-b{font-size:16px;right:calc(var(--pad) + 42px)}
+ .yc-b b{font-size:23.5px}
+ .yc-p{display:grid;width:37px;height:37px}
+ .yo{justify-content:flex-start;gap:0 19px;margin-top:16px;font-size:15px}
+ .yo b{flex-basis:100%;padding-bottom:2px;font-size:16px}
+ .yo a{text-decoration:underline;text-underline-offset:3px}
+ .ys-not{text-align:left}
 }
 @media(max-width:700px){
-:root{--hh:68px}
-.w{width:calc(100% - 40px)}
-.iz-logo{height:36px}
-.t-d{display:none}.t-m{display:inline}
-.h-tel2{padding:0 13px;font-size:14.5px;min-height:44px}
-.yh-cta{display:grid;grid-template-columns:1.42fr 1fr;gap:8px}
-.yh .hero-cta .b-line,.yh-cta .b-line{display:inline-flex!important}
-.yh-cta .b{padding:0 8px;font-size:clamp(13px,3.65vw,15px);gap:7px;letter-spacing:-.01em}
-.yh-cta .b svg{width:18px;height:18px}
-.yh-g{margin-top:18px}
-.sec{padding:52px 0}
-.ys{padding:32px 0 34px}
-.ys-h{margin-bottom:18px}
-.ys-h h2,.sh h2,.price h2{font-size:27px}
-.ys-h a{border:0;padding:0}
-.yo{justify-content:flex-start;gap:0 22px;margin-top:14px}
-.yo b{flex-basis:100%;padding-bottom:2px}
-.steps{grid-template-columns:1fr;gap:20px}
-.steps li,.steps li:last-child{padding-top:14px}
+ .sec:not(.ys){padding:52px 0}
+ .sh h2,.price h2{font-size:30px}
+ .steps{grid-template-columns:1fr;gap:20px}
+ .steps li,.steps li:last-child{padding-top:14px}
+ .yd[open]{width:100vw;max-width:none;max-height:calc(100dvh - 28px);margin:auto 0 0;border-radius:20px 20px 0 0}
+ .yd-h{padding:16px 16px 12px}
+ .yd-b{padding:16px 16px 0}
+ .yd-h h2{font-size:23px}
+ .yd-x{right:6px;top:6px}
+ .yd-t{margin-top:12px}
+ .yd-t button{font-size:15px;gap:6px}
+ /* Alt arama çubuğu gizliyken bildirim mobilden fazladan yer kaplamasın. */
+ body:has(.mbar.gizli) #iz-cb{bottom:calc(8px + env(safe-area-inset-bottom))}
+ body #iz-cb button{font-size:clamp(11.5px,3.15vw,13px);padding:6px 2px}
 }
-@media(max-width:1180px){.h-nav{gap:20px}.h-nav a{font-size:15px}.h-tel2{font-size:15px;padding:0 16px}.yc-b b{font-size:22px}.yc-b{font-size:14.5px}}
-@media(max-width:800px){.yh-img{aspect-ratio:1.5}.yh-img img{object-position:50% 50%}.yh-in{min-height:0;display:block}.yh-loc{font-size:16px}.yh-cta .b{min-height:52px}.yc{aspect-ratio:1.366}}
-@media(max-width:700px){.iz-logo{height:38px}.h-tel2{min-height:44px;font-size:14.5px;padding:0 13px}.yh-cta .b{min-height:50px;font-size:clamp(13px,3.7vw,15.5px);padding:0 6px}.yh-g{font-size:15px}.ys-h h2,.sh h2,.price h2{font-size:30px}.ys-h a{font-size:15.5px}.yc-b b{font-size:25px}.yc-b{font-size:16px}.yc-n{right:14px;top:14px}
-.yd[open]{width:100vw;max-width:none;max-height:calc(100dvh - 28px);margin:auto 0 0;border-radius:20px 20px 0 0}.yd-h{padding:16px 16px 12px}.yd-b{padding:16px 16px 20px}.yd-h h2{font-size:23px}.yd-x{right:6px;top:6px}.yd-t{margin-top:12px}.yd-t button{font-size:15px;gap:6px}
-#iz-cb button{font-size:11.5px!important;padding:5px 3px!important}}
-@media(max-width:374px){.yh-cta{gap:6px}.yh-cta .b svg{width:16px;height:16px}.h-tel2{padding:0 11px}}
-.h-in{height:calc(var(--hh) - 1px)}
-.y-st{letter-spacing:0}
-.yh-g,.ys-h a{white-space:nowrap}
-.yd-b{padding-bottom:0}.yd-b>[role=tabpanel]{padding-bottom:22px}
-.yh-img:after{background:linear-gradient(90deg,#141413f2 0,#141413e0 18%,#141413a6 36%,#14141330 54%,#14141300 66%)}
-@media(min-width:1181px){.yh-t{font-size:76px;letter-spacing:-.037em}.yh-s{font-size:20.5px;max-width:540px}.yh-loc{font-size:19px}.yh-loc svg{width:23px;height:23px}.yh-cta{gap:15px}.yh-cta .b{min-height:62px;padding:0 25px;font-size:18.5px}.yh-cta .b svg{width:26px;height:26px}.yh-g{font-size:17.5px}.yh-g img{width:24px;height:24px}.y-st{font-size:21px}.h-nav{gap:36px}.h-nav a{font-size:17.5px}.h-tel2{font-size:18px}.h-tel2 svg{width:22px;height:22px}.iz-logo{height:58px}.ys-h a{min-height:49px;font-size:17px;padding:0 18px}}
-@media(max-width:980px){.ba-card,.area,.faq>*{min-width:0}}
-@media(max-width:800px){.yh-in{margin-top:-30px}.yh-img:after{background:linear-gradient(0deg,#141413 0,#141413b3 10%,#14141300 32%)}}
-@media(max-width:700px){.yh-t{font-size:clamp(40px,11.2vw,46px);letter-spacing:-.04em}.y-st{font-size:18px}}
-@media(max-width:374px){.yh-t{font-size:40px}.ys-h h2{font-size:28px}.ys-h{gap:8px}}
+@media(max-width:380px){
+ :root{--yan:4.8%;--hh:63px}
+ .h-in{gap:8px}
+ .h-logo .iz-logo{width:118px}
+ .h-tel2{font-size:14px;padding:0 11px}
+ .yh-in{padding-bottom:27px}
+ .yh-s{font-size:16px}
+ .yh-cta .b{gap:5px;padding-inline:4px}
+ .yh-g{gap:6px;font-size:13.5px}
+ .ys{padding-top:25px}
+ .ys-h{gap:8px}
+ .ys-h h2{font-size:25px}
+ .ys-h a{font-size:14px;gap:5px}
+ .yc{--pad:16px}
+ .yc-b{font-size:15px}
+}
+@media(max-width:354px){
+ :root{--yan:4.4%}
+ .h-in{gap:4px}
+ .h-logo .iz-logo{width:104px}
+ .h-tel2{font-size:13.5px;padding:0 9px}
+ .yh-cta{gap:5px}
+ .yh-cta .b{font-size:13px;padding-inline:3px;min-height:46px}
+ .yh-cta .b-line svg{display:none}
+ .yh-g{font-size:13px}
+ .yh-g span:last-child{padding-left:7px;margin-left:0}
+ .y-st{font-size:14px}
+ .ys-h svg{display:none}
+ .yc-p{display:none}
+ .yc-b{right:var(--pad)}
+ .mbar .b{padding:0 6px;font-size:14px}
+ body #iz-cb .iz-cb-row{gap:4px}
+ body #iz-cb button{min-width:0;white-space:normal;line-height:1.15;padding:3px 1px}
+}
+@media(max-width:740px) and (max-height:730px){
+ .yh-img{height:clamp(145px,calc(100svh - 448px),min(70vw,286px))}
+ .yh-img img{object-position:50% 66%}
+ .yh-in{margin-top:-28px;padding-bottom:23px}
+ .yh-s{margin:12px 0 16px}
+ .yh-g{margin-top:17px}
+}
+/* Kısa telefonlarda tercih paneline kapağın altında yer ayır. */
+@media(max-width:700px) and (max-height:795px){
+ body:has(#iz-cb:not([hidden])) .yh{min-height:calc(100svh - var(--hh))}
+ body:has(#iz-cb:not([hidden])) .yh-img{max-height:max(145px,100svh - 414px - 9vw - env(safe-area-inset-bottom))}
+}
+@media(min-width:381px) and (max-width:700px) and (min-height:796px){
+ body:has(#iz-cb:not([hidden])) .yh-img{max-height:calc(100svh - 538px - 7vw - env(safe-area-inset-bottom))}
+}
 @media(min-width:701px) and (max-width:900px){.sh-row{flex-wrap:wrap}}
+.yd-b{padding-bottom:0}
+.yd-b>[role=tabpanel]{padding-bottom:22px}
 </style><script>document.documentElement.classList.add("js")</script><script>if(!/(^|\.)iztem\.com\.tr$/.test(location.hostname)){var m=document.createElement("meta");m.name="robots";m.content="noindex,nofollow";document.head.appendChild(m)}</script><script defer src="/iztem-mesaj.js?v=20261216c"></script></head>
 <body>
 <a class="skip" href="#icerik">İçeriğe geç</a>
@@ -240,7 +340,7 @@ dialog.yd,dialog.yf{border:0;padding:0;color:var(--ink)}
 
 <main id="icerik">
 <section class="yh hero-section">
- <picture class="yh-img"><source media="(max-width:800px)" srcset="/img/kapak-koltuk-yikama-mobil-720.webp 720w, /img/kapak-koltuk-yikama-mobil.webp 1080w" sizes="100vw" width="1080" height="753"><img src="/img/kapak-koltuk-yikama.webp" srcset="/img/kapak-koltuk-yikama-1400.webp 1400w, /img/kapak-koltuk-yikama.webp 1983w" sizes="max(100vw,1475px)" alt="Koltuk yıkama makinesinin başlığıyla kumaş koltuk temizliği (temsili görsel)" width="1983" height="793" fetchpriority="high"></picture>
+ <picture class="yh-img"><source media="(max-width:740px)" srcset="/img/kapak-koltuk-yikama-mobil-720.webp 720w, /img/kapak-koltuk-yikama-mobil.webp 1080w" sizes="100vw" width="1080" height="753"><img src="/img/kapak-koltuk-yikama.webp" srcset="/img/kapak-koltuk-yikama-1400.webp 1400w, /img/kapak-koltuk-yikama.webp 1983w" sizes="max(100vw,1313px)" alt="Koltuk yıkama makinesinin başlığıyla kumaş koltuk temizliği (temsili görsel)" width="1983" height="793" fetchpriority="high"></picture>
  <div class="w yh-in">
   <p class="yh-loc"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21ZM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5Z"/></svg><span>Çiğli</span><i>·</i><span>Karşıyaka</span><i>·</i><span>Menemen</span></p>
   <p class="yh-t">Profesyonel <em>Yerinde Temizlik</em></p>
@@ -251,18 +351,18 @@ dialog.yd,dialog.yf{border:0;padding:0;color:var(--ink)}
   </div>
   <a class="yh-g" href="https://maps.google.com/maps?cid=17657812984705991047" rel="noopener noreferrer" target="_blank"><img src="/img/google-g.svg" alt="Google" width="18" height="18"><b>5,0</b><span class="y-st" aria-hidden="true">★★★★★</span><span>140+ Google yorumu</span></a>
  </div>
- <small class="yh-n">Temsili görsel</small>
 </section>
 
 <section class="sec ys" id="hizmetler">
  <div class="w">
   <header class="ys-h"><h2>Hizmetlerimiz</h2><a href="#fiyat"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4.500 6h.01M4.500 12h.01M4.500 18h.01"/></svg>Fiyat Listesi</a></header>
   <div class="ycs">
-   <a class="yc" href="/koltuk-yikama/"><img src="/img/kart-koltuk-yikama.webp" alt="Yeşil köşe koltuk ve koltuk yıkama makinesi" width="1000" height="730" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="yc-i"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3M12 5v7M3 13a2 2 0 0 1 4 0v1h10v-1a2 2 0 0 1 4 0v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1ZM6 18v2M18 18v2"/></svg></span><small class="yc-n">Temsili görsel</small><span class="yc-b"><b>Koltuk Yıkama</b><span>Koltuk takımı · <em>2.500 TL’den</em></span></span><span class="yc-p"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></a>
-   <a class="yc" href="/klima-temizligi/"><img src="/img/kart-klima-temizligi.webp" alt="Koruma brandası takılmış klima iç ünitesinin yıkanması" width="1000" height="730" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="yc-i"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1ZM6 10h12M8 16v3M12 16v4M16 16v3"/></svg></span><small class="yc-n">Temsili görsel</small><span class="yc-b"><b>Klima Temizliği</b><span>Tek klima · <em><span data-kf="tek">2.000 TL</span>’den</em></span></span><span class="yc-p"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></a>
-   <a class="yc" href="/petek-temizligi/"><img src="/img/kart-petek-temizligi.webp" alt="Pencere altındaki panel petek" width="1000" height="730" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="yc-i"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14v12H5ZM8.500 6v12M12 6v12M15.500 6v12M3 8.500h2M3 15.500h2M19 8.500h2M6.500 18v2M17.500 18v2"/></svg></span><small class="yc-n">Temsili görsel</small><span class="yc-b"><b>Petek Temizliği</b><span>1–4 petek · <em>2.000 TL’den</em></span></span><span class="yc-p"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></a>
+   <a class="yc" href="/koltuk-yikama/"><img src="/img/kart-koltuk-yikama.webp" srcset="/img/kart-koltuk-yikama-510.webp 510w, /img/kart-koltuk-yikama.webp 960w" sizes="(max-width:740px) 90vw, (max-width:1200px) 30vw, 420px" alt="Yeşil köşe koltuk ve koltuk yıkama makinesi" width="960" height="1205" loading="lazy" decoding="async" style="object-position:50% 77%"><span class="yc-i"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3M12 5v7M3 13a2 2 0 0 1 4 0v1h10v-1a2 2 0 0 1 4 0v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1ZM6 18v2M18 18v2"/></svg></span><span class="yc-b"><b>Koltuk Yıkama</b><span>Koltuk takımı · <em>2.500 TL’den</em></span></span><span class="yc-p"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></a>
+   <a class="yc" href="/klima-temizligi/"><img src="/img/kart-klima-temizligi.webp" alt="Koruma brandası takılmış klima iç ünitesinin yıkanması" width="861" height="630" loading="lazy" decoding="async" style="object-position:45% 50%"><span class="yc-i"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1ZM6 10h12M8 16v3M12 16v4M16 16v3"/></svg></span><span class="yc-b"><b>Klima Temizliği</b><span>Tek klima · <em><span data-kf="tek">2.000 TL</span>’den</em></span></span><span class="yc-p"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></a>
+   <a class="yc" href="/petek-temizligi/"><img src="/img/kart-petek-temizligi.webp" srcset="/img/kart-petek-temizligi-810.webp 810w, /img/kart-petek-temizligi.webp 1480w" sizes="(max-width:740px) max(465px,117vw), (max-width:1000px) 60vw, 660px" alt="Pencere altındaki panel petek" width="1480" height="690" loading="lazy" decoding="async" style="object-position:85% 50%"><span class="yc-i"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14v12H5ZM8.500 6v12M12 6v12M15.500 6v12M3 8.500h2M3 15.500h2M19 8.500h2M6.500 18v2M17.500 18v2"/></svg></span><span class="yc-b"><b>Petek Temizliği</b><span>1–4 petek · <em>2.000 TL’den</em></span></span><span class="yc-p"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></a>
   </div>
   <nav class="yo" aria-label="Diğer hizmetler"><b>Diğer hizmetler</b><a href="/yatak-temizligi/">Yatak yıkama</a><a href="/sandalye-yikama/">Sandalye ve berjer</a><a href="/yerinde-arac-koltuk-yikama/">Araç koltuğu</a><a href="/yerinde-hali-yikama/">Yerinde halı yıkama</a><a href="/isletme-koltuk-sandalye-temizligi/">İşletme koltukları</a></nav>
+  <p class="ys-not">Kapak ve hizmet görselleri temsilidir. <a href="#sonuclar">Uygulama fotoğraflarımızı inceleyin.</a></p>
  </div>
 </section>
 

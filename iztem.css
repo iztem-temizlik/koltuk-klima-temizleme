@@ -435,9 +435,9 @@ dialog.yf{border:0;padding:0;color:var(--ink)}
 .pl li{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:15px 0;border-bottom:1px solid var(--line)}
 .pl b{font:700 18px/1.3 Manrope,sans-serif;letter-spacing:-.02em;white-space:nowrap}
 .pl small{display:block;color:var(--mut);font-size:14px}
-.fiy table{width:100%;border-collapse:collapse;background:none!important;border-radius:0!important;margin:0!important;border-top:1px solid var(--line);font-size:16px}
-.fiy td{padding:15px 0!important;border-bottom:1px solid var(--line)!important}
-.fiy td:last-child{text-align:right;font:700 18px/1.3 Manrope,sans-serif!important;letter-spacing:-.02em}
+.fiy table,.iki table{width:100%;border-collapse:collapse;background:none!important;border-radius:0!important;margin:0!important;border-top:1px solid var(--line);font-size:16px}
+.fiy td,.iki td{padding:15px 0!important;border-bottom:1px solid var(--line)!important}
+.fiy td:last-child,.iki td:last-child{text-align:right;font:700 18px/1.3 Manrope,sans-serif!important;letter-spacing:-.02em}
 .hes{background:#fff;border-radius:20px;padding:clamp(18px,2.2vw,32px);scroll-margin-top:calc(var(--hh) + 14px)}
 .hes .fh,.hes .phc,.hes .kh{border:0;box-shadow:none;border-radius:0;margin:0;padding:0;max-width:none;background:none;color:var(--ink)}
 .hes h3{font:700 24px/1.2 Manrope,sans-serif!important;letter-spacing:-.03em;margin:0 0 8px!important}
@@ -594,3 +594,14 @@ dialog.yf{border:0;padding:0;color:var(--ink)}
 .hes .phc select,.hes .kh select{background:#fff;border-color:#cfcfc9;border-radius:11px;color:var(--ink)}
 @media(min-width:1001px){.fiy>div:first-child{position:sticky;top:calc(var(--hh) + 28px)}}
 @media(max-width:740px){.hes .fh:not(.fh-bos) .fh-sum{position:sticky;bottom:calc(66px + env(safe-area-inset-bottom));z-index:5;padding:12px 16px;box-shadow:0 0 0 4px #fff}.hes .fh-sum b[data-t]{font-size:26px}}
+
+/* Fiyat sayfaları: uzun fiyat listesi sabitlenmez, hesaplayıcının kendi başlığı tekrar edilmez */
+.fiy.serbest>div:first-child{position:static}
+.fiy td:last-child,.iki td:last-child{white-space:nowrap;padding-left:16px!important}
+.hes>h2{font:700 clamp(23px,1.9vw,29px)/1.2 Manrope,sans-serif;letter-spacing:-.035em;scroll-margin-top:calc(var(--hh) + 34px)}
+.hes-s{margin:10px 0 12px;color:var(--mut);font-size:15.5px}
+.hes>h2~div .fh>h3,.hes>h2~div .fh>.fh-sub,.hes>h2~div .phc>h3{display:none}
+.hes>h2+div .phc-sub{margin-top:10px!important}
+.lk-ust{margin-top:clamp(34px,4vw,56px)}
+.tek{white-space:nowrap}
+@media(max-width:740px){.lk.kisa{columns:2}.lk.kisa a{font-size:15px;padding:12px 0}}

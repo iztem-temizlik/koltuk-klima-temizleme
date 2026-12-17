@@ -605,3 +605,16 @@ dialog.yf{border:0;padding:0;color:var(--ink)}
 .lk-ust{margin-top:clamp(34px,4vw,56px)}
 .tek{white-space:nowrap}
 @media(max-width:740px){.lk.kisa{columns:2}.lk.kisa a{font-size:15px;padding:12px 0}}
+
+/* İlçe sayfaları: alt başlık, mahalle listesi, h3 başlıklı açılır sorular */
+.bil>details>summary h3{display:inline;font:700 clamp(18px,1.4vw,21px)/1.3 Manrope,sans-serif;letter-spacing:-.025em}
+.bil>details:has(>summary h3)>summary{padding-block:19px}
+.bil.ust{margin-top:clamp(28px,3vw,44px)}
+.ara{margin:clamp(26px,2.6vw,38px) 0 12px;font-size:21px}
+.mah{color:var(--mut);line-height:1.85}
+.mah a{color:var(--ink);font-weight:700;text-underline-offset:3px}
+.tik.ilk{margin-top:6px}
+.ba-iki.son{margin-bottom:0}
+@media(max-width:1000px){.cag .w{grid-template-columns:minmax(0,1fr)}}
+.yh-s a{color:#fff;text-underline-offset:3px}
+@media(max-width:740px){.iki.tikisik{gap:0}.iki.tikisik ul+ul{border-top:0}}

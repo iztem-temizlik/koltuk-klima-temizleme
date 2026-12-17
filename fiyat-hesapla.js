@@ -23,6 +23,7 @@
     ['hayvan', 'Evcil hayvan lekesi veya kokusu'],
     ['kumas', 'Kadife, keten, tay tüyü veya açık renk kumaş']
   ];
+  var DIGER = ['chester', 'u', 'chtakim', 'sandalye', 'tekyatak', 'ciftyatak'];
   var TEL = '905438108096';
   var SANDALYE_MIN = 1500; // sadece sandalye işi: 10 adede kadar 1.500 TL
   // Tek tek seçilen parçalar standart takım (3+3+1 veya 3+2+1) ediyorsa kaç takım çıktığını bulur.
@@ -39,6 +40,36 @@
     return { toplam: top, takim: n, olasiTakim: takim, sadeceSandalye: sadeceSandalye };
   }
   window.iztemKoltukHesapla = hesapla;
+  // Müşteriye gösterilen döküm: her satır [ad, adet, satır tutarı]. Satırların toplamı her zaman
+  // hesapla() sonucuna eşittir; fiyat burada hesaplanmaz, yalnızca açıklanır.
+  var KISA = { takim: 'Koltuk takımı', sandalye: 'Kumaş sandalye' };
+  function dokum(a, h) {
+    if (h.sadeceSandalye) {
+      return [['Kumaş sandalye' + (h.toplam > a.sandalye * fiyat('sandalye') ? ' (en az iş bedeli)' : ''), a.sandalye, h.toplam]];
+    }
+    var kalan = {}, satir = [];
+    URUNLER.forEach(function (u) { kalan[u[0]] = a[u[0]] || 0; });
+    if (h.takim) {
+      var ikiliTakim = Math.min(kalan.ikili, h.takim), ucluTakim = h.takim - ikiliTakim;
+      kalan.tekli -= h.takim; kalan.ikili -= ikiliTakim; kalan.uclu -= ikiliTakim + 2 * ucluTakim;
+      if (ucluTakim) satir.push(['Koltuk takımı (3+3+1)', ucluTakim, ucluTakim * fiyat('takim')]);
+      if (ikiliTakim) satir.push(['Koltuk takımı (3+2+1)', ikiliTakim, ikiliTakim * fiyat('takim')]);
+    }
+    // 3+3+1+1 hazır seçeneği de takım ve ilave berjer olarak açıklanır.
+    if (kalan.takim4) satir.push([KISA.takim, kalan.takim4, kalan.takim4 * fiyat('takim')],
+      ['İlave berjer', kalan.takim4, kalan.takim4 * (fiyat('takim4') - fiyat('takim'))]);
+    kalan.takim4 = 0;
+    var takimVar = satir.length > 0;
+    URUNLER.forEach(function (u) {
+      var n = kalan[u[0]]; if (!n) return;
+      var ad = KISA[u[0]] || u[1];
+      if (takimVar && u[0] === 'tekli') ad = 'İlave berjer';
+      else if (takimVar && (u[0] === 'uclu' || u[0] === 'ikili')) ad = 'İlave ' + kucuk(u[1]);
+      satir.push([ad, n, n * u[2]]);
+    });
+    return satir;
+  }
+  window.iztemKoltukDokum = dokum;
   // Hesaplayıcı kullanımı sayfa başına bir kez ölçülür (dönüşüm değildir, izin yoksa gönderilmez).
   var olculdu = false;
   function olc() { if (!olculdu && window.iztemOlcum && window.iztemOlcum('fiyat_hesaplama', {})) olculdu = true; }
@@ -59,7 +90,9 @@
       '.fh-ek input{width:18px;height:18px}' +
       '.fh-sum{margin:16px 0 10px;padding:14px;border-radius:14px;background:#121417;color:#fff}' +
       '.fh-sum b{display:block;font-size:1.45rem;color:#F2B300;margin-top:2px}' +
-      '.fh-sum small{display:block;margin-top:4px;font-size:.9rem;color:#c3cad0}.fh-sum small[hidden],.fh-takim[hidden]{display:none}' +
+      '.fh-sum small{display:block;margin-top:4px;font-size:.9rem;color:#c3cad0}.fh-dk[hidden],.fh-takim[hidden]{display:none}' +
+      '.fh-dk{list-style:none;margin:0 0 10px;padding:0 0 10px;border-bottom:1px solid #ffffff2e;font-size:.95rem}.fh-dk li{display:flex;justify-content:space-between;gap:14px;padding:2px 0}.fh-dk span:last-child{white-space:nowrap;font-weight:700}' +
+      '.fh-diger{border-bottom:1px solid #f0ece4}.fh-diger summary{padding:14px 0;font-weight:700;cursor:pointer}.fh-diger .fh-row:last-child{border-bottom:0}' +
       '.fh-takim{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;padding:12px 14px;border-radius:12px;background:#fbf3d9;font-weight:600;font-size:.95rem}.fh-takim input{width:20px;height:20px;flex:none;margin:1px 0 0}' +
       '.fh-note{font-size:.88rem;opacity:.75;margin:8px 0 0}' +
       '.fh .b{width:100%;justify-content:center;margin-top:6px}' +
@@ -106,19 +139,22 @@
     if (el.getAttribute('data-tur') === 'arac') return buildArac(el);
     var bolge = el.getAttribute('data-bolge') || '';
     var uzak = el.getAttribute('data-uzak') === '1';
+    var kisa = el.hasAttribute('data-kisa'); // az seçilen ürünler açılır listede durur
     var adet = {};
     var html = '<div class="fh"><h3>Fiyat Hesapla</h3><p class="fh-sub">Yıkatmak istediklerinizi seçin, başlangıç fiyatını görün ve tek dokunuşla WhatsApp’tan fiyat isteyin.</p>';
+    var satir = { ana: '', diger: '' };
     URUNLER.forEach(function (u) {
       adet[u[0]] = 0;
-      html += '<div class="fh-row"><span>' + u[1] + '<small>' + tl(u[2]) + '’den</small></span>' +
+      satir[kisa && DIGER.indexOf(u[0]) > -1 ? 'diger' : 'ana'] += '<div class="fh-row"><span>' + u[1] + '<small>' + tl(u[2]) + '’den</small></span>' +
         '<span class="fh-step"><button type="button" data-k="' + u[0] + '" data-d="-1" aria-label="' + u[1] + ' azalt">−</button>' +
         '<output id="fh-' + u[0] + '-' + Math.random().toString(36).slice(2, 7) + '" data-o="' + u[0] + '">0</output>' +
         '<button type="button" data-k="' + u[0] + '" data-d="1" aria-label="' + u[1] + ' artır">+</button></span></div>';
     });
+    html += satir.ana + (satir.diger ? '<details class="fh-diger"><summary>Chester, U köşe, sandalye ve yatak ekle</summary>' + satir.diger + '</details>' : '');
     html += '<label class="fh-takim" data-tk hidden><input type="checkbox" checked data-ayni><span></span></label>';
     html += '<div class="fh-ek"><b>Varsa işaretleyin:</b>';
     EKLER.forEach(function (e) { html += '<label><input type="checkbox" data-e="' + e[0] + '"> ' + e[1] + '</label>'; });
-    html += '</div><div class="fh-sum" aria-live="polite">Başlangıç toplamı<b data-t>0 TL</b><small data-tn hidden></small></div>' +
+    html += '</div><div class="fh-sum" aria-live="polite"><ul class="fh-dk" data-dk hidden></ul><span data-tb>Başlangıç toplamı</span><b data-t>0 TL</b></div>' +
       '<a class="b b-wa b-lg" data-wa href="https://wa.me/' + TEL + '" rel="noopener noreferrer" target="_blank">WhatsApp’tan Fiyat İste</a>' +
       '<p class="fh-note" data-sn style="display:none">Sadece sandalye yıkatılan işlerde başlangıç fiyatı 1.500 TL’dir (10 adede kadar). Koltuk veya yatakla birlikte sandalye adet başı 150 TL’den.</p>' +
       '<p class="fh-note">Bu tutar 2026 başlangıç fiyatıdır' + (bolge ? (uzak ? '; ' + bolge + ' için yol ücreti fiyat bildirilirken ayrıca yazılır' + (bolge === 'Bergama' ? '' : ', 4.000 TL ve üzeri işlerde alınmaz') : '; ' + bolge + ' için yol ücreti alınmaz') : '') +
@@ -131,14 +167,19 @@
         var n = adet[u[0]]; if (n > 0) liste.push(n + ' ' + kucuk(u[1]));
         el.querySelector('[data-o="' + u[0] + '"]').textContent = n;
       });
-      var tk = el.querySelector('[data-tk]'), tn = el.querySelector('[data-tn]');
+      var tk = el.querySelector('[data-tk]'), dk = el.querySelector('[data-dk]');
       tk.hidden = !h.olasiTakim;
       tk.querySelector('span').textContent = 'Kanepeler ve tekli koltuk aynı takımın parçası (takım fiyatı uygulanır)';
-      tn.hidden = !h.takim;
-      tn.textContent = h.takim ? (h.takim > 1 ? h.takim + ' takım' : 'Koltuk takımı') + ' fiyatı uygulandı: ' + tl(fiyat('takim')) + (h.takim > 1 ? ' × ' + h.takim : '') : '';
+      // Tek parçada döküm gereksiz; birden fazla parça, adet veya takım varsa satır satır gösterilir.
+      var satirlar = dokum(adet, h);
+      dk.hidden = !(satirlar.length > 1 || (satirlar[0] && (satirlar[0][1] > 1 || h.takim || h.sadeceSandalye)));
+      dk.innerHTML = dk.hidden ? '' : satirlar.map(function (x) {
+        return '<li><span>' + (x[1] > 1 ? x[1] + ' × ' : '') + x[0] + '</span><span>' + tl(x[2]) + '</span></li>';
+      }).join('');
       var ekler = [];
       EKLER.forEach(function (e) { if (el.querySelector('[data-e="' + e[0] + '"]').checked) ekler.push(kucuk(e[1])); });
       el.querySelector('[data-t]').textContent = top ? tl(top) + '’den' : '0 TL';
+      el.querySelector('.fh').classList.toggle('fh-bos', !top);
       el.querySelector('[data-sn]').style.display = h.sadeceSandalye ? '' : 'none';
       var yer = document.body.getAttribute('data-yer') || bolge;
       var msg = 'Merhaba İZTEM, koltuk yıkama için fiyat ve randevu bilgisi almak istiyorum.';

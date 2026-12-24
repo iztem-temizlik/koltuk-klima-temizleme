@@ -1,6 +1,7 @@
 /* İZTEM fiyat hesaplama aracı – 2026 başlangıç fiyatları.
    Kullanım: <div data-fiyat-hesapla data-bolge="Çiğli" data-uzak="0"></div>
-   Araç koltuğu: <div data-fiyat-hesapla data-tur="arac"></div> */
+   Araç koltuğu: <div data-fiyat-hesapla data-tur="arac"></div>
+   data-cubuk: telefonda sabit alt çubuktaki WhatsApp düğmesi seçimi ve toplamı taşır. */
 (function () {
   var URUNLER = [
     ['tekli', 'Tekli koltuk / berjer', 800],
@@ -96,7 +97,10 @@
       '.fh-takim{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;padding:12px 14px;border-radius:12px;background:#fbf3d9;font-weight:600;font-size:.95rem}.fh-takim input{width:20px;height:20px;flex:none;margin:1px 0 0}' +
       '.fh-note{font-size:.88rem;opacity:.75;margin:8px 0 0}' +
       '.fh .b{width:100%;justify-content:center;margin-top:6px}' +
-      '@media(max-width:700px){.fh-sum{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom));z-index:5;padding:11px 14px;box-shadow:0 0 0 4px #fff}.fh-sum b{font-size:1.3rem}body:has(#iz-cb:not([hidden])) .fh:not(dialog *) .fh-sum{bottom:calc(82px + 104px + env(safe-area-inset-bottom))}}';
+      '@media(max-width:700px){.fh-sum{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom));z-index:5;padding:11px 14px;box-shadow:0 0 0 4px #fff}.fh-sum b{font-size:1.3rem}body:has(#iz-cb:not([hidden])) .fh:not(dialog *) .fh-sum{bottom:calc(82px + 104px + env(safe-area-inset-bottom))}' +
+      // data-cubuk: toplam alt çubukta göründüğü için kutu yerinde durur, seçeneklerin üstüne binmez.
+      '.hes [data-cubuk] .fh:not(.fh-bos) .fh-sum{position:static;box-shadow:none}}' +
+      '.mbar .fh-cb{display:block;line-height:1.2;text-align:left}.mbar .fh-cb small{display:block;font-size:12.5px;font-weight:600}';
     document.head.appendChild(st);
   }
 
@@ -162,6 +166,24 @@
       '<p class="fh-note">Bu tutar 2026 başlangıç fiyatıdır' + (bolge ? (uzak ? '; ' + bolge + ' için yol ücreti fiyat bildirilirken ayrıca yazılır' + (bolge === 'Bergama' ? '' : ', 4.000 TL ve üzeri işlerde alınmaz') : '; ' + bolge + ' için yol ücreti alınmaz') : '') +
       '. İşaretlediğiniz durumlar, minder sayısı ve kumaş fiyatı artırabilir. Kesin fiyat, göndereceğiniz fotoğraflara göre bildirilir.</p></div>';
     el.innerHTML = html;
+    // Alt çubuktaki WhatsApp düğmesi: seçim varken bu mesajı, seçim yokken sayfanın hazır mesajını açar.
+    var cubuk = el.hasAttribute('data-cubuk') ? document.querySelector('.mbar a[data-mesaj]') : null;
+    var cubukYazi = cubuk ? cubuk.textContent.trim() : '', cubukSpan = null;
+    function cubukYaz(top, adres) {
+      if (!cubuk || (!top && !cubukSpan)) return;
+      if (!cubukSpan) {
+        cubukSpan = document.createElement('span'); cubukSpan.className = 'fh-cb';
+        cubuk.replaceChild(cubukSpan, cubuk.lastChild);
+      }
+      cubukSpan.textContent = cubukYazi;
+      if (top) {
+        var k = document.createElement('small'); k.textContent = 'Seçiminiz: ' + tl(top) + '’den';
+        cubukSpan.appendChild(k); cubuk.href = adres;
+      } else if (window.iztemMesaj) {
+        cubuk.href = 'https://wa.me/' + TEL + '?text=' + encodeURIComponent(window.iztemMesaj(
+          cubuk.getAttribute('data-mesaj'), document.body.getAttribute('data-yer') || '', cubuk.getAttribute('data-nesne')));
+      }
+    }
     function guncelle() {
       var liste = [];
       var h = hesapla(adet, el.querySelector('[data-ayni]').checked), top = h.toplam;
@@ -190,7 +212,9 @@
       if (ekler.length) msg += '\nDurum: ' + ekler.join(', ');
       if (top) msg += '\nSitedeki başlangıç toplamı: ' + tl(top);
       msg += '\nFotoğraflarını gönderiyorum.';
-      el.querySelector('[data-wa]').href = 'https://wa.me/' + TEL + '?text=' + encodeURIComponent(msg);
+      var adres = 'https://wa.me/' + TEL + '?text=' + encodeURIComponent(msg);
+      el.querySelector('[data-wa]').href = adres;
+      cubukYaz(top, adres);
     }
     el.addEventListener('click', function (ev) {
       var b = ev.target.closest('button[data-k]'); if (!b) return;

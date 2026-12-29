@@ -7,7 +7,7 @@
 (function () {
   'use strict';
   var KLIMA_FIYAT = {
-    yil: 2026,
+    yil: 2027,
     tek: 2000,          // split klima, 1 cihaz (başlangıç)
     tekBuyuk: 2250,     // 18.000–24.000 BTU, 1 cihaz (başlangıç)
     ikiKlima: 2750,     // aynı adreste 2 klima, toplam

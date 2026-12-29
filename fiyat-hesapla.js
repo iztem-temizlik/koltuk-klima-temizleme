@@ -1,4 +1,4 @@
-/* İZTEM fiyat hesaplama aracı – 2026 başlangıç fiyatları.
+/* İZTEM fiyat hesaplama aracı – 2027 başlangıç fiyatları.
    Kullanım: <div data-fiyat-hesapla data-bolge="Çiğli" data-uzak="0"></div>
    Araç koltuğu: <div data-fiyat-hesapla data-tur="arac"></div>
    data-cubuk: telefonda sabit alt çubuktaki WhatsApp düğmesi seçimi ve toplamı taşır. */
@@ -121,7 +121,7 @@
     ARAC_EK.forEach(function (e) { html += '<label><input type="checkbox" data-e="' + e[0] + '"> ' + e[1] + '</label>'; });
     html += '</div><div class="fh-sum" aria-live="polite">Koltuklar için başlangıç fiyatı<b data-t>0 TL</b></div>' +
       '<a class="b b-wa b-lg" data-wa href="https://wa.me/' + TEL + '" rel="noopener noreferrer" target="_blank">WhatsApp’tan Fiyat İste</a>' +
-      '<p class="fh-note">2026 başlangıç fiyatlarıdır. Taban, tavan, kapı ve bagaj ayrıca fiyatlanır; işin kapsamına göre toplam 1.500 TL ile 7.000 TL arasında değişir. Kesin fiyat koltukların ve aracın fotoğrafına göre bildirilir.</p></div>';
+      '<p class="fh-note">2027 başlangıç fiyatlarıdır. Taban, tavan, kapı ve bagaj ayrıca fiyatlanır; işin kapsamına göre toplam 1.500 TL ile 7.000 TL arasında değişir. Kesin fiyat koltukların ve aracın fotoğrafına göre bildirilir.</p></div>';
     el.innerHTML = html;
     function guncelle() {
       var sec = null;
@@ -163,7 +163,7 @@
     html += '</div><div class="fh-sum" aria-live="polite"><ul class="fh-dk" data-dk hidden></ul><span data-tb>Başlangıç toplamı</span><b data-t>0 TL</b></div>' +
       '<a class="b b-wa b-lg" data-wa href="https://wa.me/' + TEL + '" rel="noopener noreferrer" target="_blank">WhatsApp’tan Fiyat İste</a>' +
       '<p class="fh-note" data-sn style="display:none">Sadece sandalye yıkatılan işlerde başlangıç fiyatı 1.500 TL’dir (10 adede kadar). Koltuk veya yatakla birlikte sandalye adet başı 150 TL’den.</p>' +
-      '<p class="fh-note">Bu tutar 2026 başlangıç fiyatıdır' + (bolge ? (uzak ? '; ' + bolge + ' için yol ücreti fiyat bildirilirken ayrıca yazılır' + (bolge === 'Bergama' ? '' : ', 4.000 TL ve üzeri işlerde alınmaz') : '; ' + bolge + ' için yol ücreti alınmaz') : '') +
+      '<p class="fh-note">Bu tutar 2027 başlangıç fiyatıdır' + (bolge ? (uzak ? '; ' + bolge + ' için yol ücreti fiyat bildirilirken ayrıca yazılır' + (bolge === 'Bergama' ? '' : ', 4.000 TL ve üzeri işlerde alınmaz') : '; ' + bolge + ' için yol ücreti alınmaz') : '') +
       '. İşaretlediğiniz durumlar, minder sayısı ve kumaş fiyatı artırabilir. Kesin fiyat, göndereceğiniz fotoğraflara göre bildirilir.</p></div>';
     el.innerHTML = html;
     // Alt çubuktaki WhatsApp düğmesi: seçim varken bu mesajı, seçim yokken sayfanın hazır mesajını açar.

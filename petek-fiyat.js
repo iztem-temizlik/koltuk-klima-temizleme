@@ -9,7 +9,7 @@
    Hesaplayıcı: <div data-petek-hesapla data-ilce="Çiğli"></div> */
 (function () {
   var PETEK_FIYAT = {
-    yil: 2026,
+    yil: 2027,
     dilimler: [
       // [en az petek, en çok petek, fiyat TL]
       [1, 4, 2000],

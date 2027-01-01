@@ -55,7 +55,7 @@
 
 ## Ev içi kurulum, montaj ve küçük tamir
 - Çiğli, Karşıyaka ve Menemen’de, müşterinin adresinde, randevuyla. Tek kişinin yapabileceği küçük işler alınır; fiyat fotoğrafa göre verilir, sabit tarife yoktur.
-- TV duvar montajı 75 inçe kadar yapılır. Ürün, askı aparatı ve yedek parça müşteriye aittir; korniş istenirse İZTEM tarafından getirilebilir.
+- TV duvar montajı 75 inçe kadar yapılır. Ürün, askı aparatı ve yedek parça müşteriye aittir; korniş ve baza tamiri parçaları İZTEM tarafından getirilebilir.
 - Yapılmayan işler: elektrik veya su tesisatı çekme, arıza giderme, cihaz tamiri, klima ve kombi montajı, mutfak kurulumu, ağır eşya taşıma, kilit açma, dış cephe işleri.
 - [Bütün kurulum, montaj ve tamir işleri](https://iztem.com.tr/kurulum-montaj-tamir/)
 - [Avize ve aplik montajı](https://iztem.com.tr/avize-montaji/)
@@ -70,6 +70,7 @@
 - [Banyo aksesuarları montajı](https://iztem.com.tr/banyo-aksesuari-montaji/)
 - [Dolap ve kitaplık sabitleme](https://iztem.com.tr/dolap-duvara-sabitleme/)
 - [Hazır mobilya kurulumu](https://iztem.com.tr/mobilya-kurulumu/)
+- [Baza tamiri](https://iztem.com.tr/baza-tamiri/): amortisör, makas, sunta, ayak ve kırık demir onarımı. Demir, kaynak yapılmadan metal bağlantı parçalarıyla onarılır. Parça fotoğraf ve ölçüye göre İZTEM tarafından temin edilir. Kumaş ve kaplama değişimi yapılmaz.
 - [Dolap kapağı ve çekmece tamiri](https://iztem.com.tr/dolap-kapagi-cekmece-tamiri/)
 - [Kapı kolu değişimi](https://iztem.com.tr/kapi-kolu-degisimi/)
 
